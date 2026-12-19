@@ -1,0 +1,12 @@
+{
+  "seeds": [
+    2027,
+    4099
+  ],
+  "events": 1000,
+  "budget": 4096,
+  "snap_threshold": 0.5,
+  "savant_model": "subq-savant-1.4",
+  "snap_model": "subq-snap-1.3",
+  "scope": "New random instances of the existing synthetic templates. One sample per method and seed."
+}

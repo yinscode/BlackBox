@@ -152,7 +152,11 @@ def validate(data, answers):
 
 
 def request(batch):
-    data = payload(batch)
+    return request_data(payload(batch))
+
+
+def request_data(data):
+    """Send a generated Decisions request through the established transport."""
     key = api_key()
     if not key:
         raise RuntimeError("Missing SubQ API key.")

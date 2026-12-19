@@ -19,7 +19,7 @@ NAMES = {
     "completion": "Unsupported completions",
 }
 SIZES = (1000, 6000, 20000)
-SEEDS = (37, 91, 156)
+SEEDS = (37, 91, 156, 2027, 4099)
 SURFACES = (
     "catalog",
     "poster",
