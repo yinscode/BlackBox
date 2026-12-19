@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BlackBox · Private review</title>
+    <link rel="icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/local.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="/"><img src="/icon.svg" alt="" />BlackBox</a>
+        <nav>
+          <a href="/#replay">Replay</a><a href="/#benchmark">Benchmark</a
+          ><a href="/swarm">Swarm</a><a href="/local" class="active">Local review</a>
+        <a href="/demo" class="demoLink">Demo</a></nav>
+        <span class="status ready"><i></i>Browser only</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <div class="eyebrow">
+            <b>PRIVATE</b><span>/</span> SESSION HISTORY
+          </div>
+          <h1>Local review</h1>
+          <p>
+            Trace decisions across Claude Code, Codex and Antigravity. Selected
+            files stay in this tab.
+          </p>
+        </div>
+        <div class="actions">
+          <button id="clear" hidden>Clear review</button
+          ><button class="primary" id="choose">Choose JSONL files</button
+          ><input
+            type="file"
+            id="logs"
+            multiple
+            hidden
+            accept=".jsonl,application/x-ndjson"
+          />
+        </div>
+      </div>
+      <div id="drop" class="panel pad">
+        <h2>Drop one or more transcripts here</h2>
+        <p>
+          BlackBox checks for repeated errors, corrections and potential
+          rebuilds. These are leads for manual review.
+        </p>
+        <p class="tiny">
+          No AI requests, server uploads or persistent history. Text previews
+          may contain private information.
+        </p>
+      </div>
+      <p id="message" role="status"></p>
+      <div id="review" hidden>
+        <div id="totals" class="totals"></div>
+        <section class="panel">
+          <div class="panelhead">
+            <h2>Review leads</h2>
+            <span class="tiny">Local rules</span>
+          </div>
+          <div id="findings"></div>
+        </section>
+        <div class="toolbar reviewbar">
+          <input
+            type="search"
+            id="search"
+            placeholder="Track a term across agents"
+            aria-label="Search transcripts"
+            autocomplete="off"
+            spellcheck="false"
+          /><select id="role" aria-label="Filter role">
+            <option value="">All events</option>
+            <option>User</option>
+            <option>Agent</option>
+            <option>Tool</option>
+            <option>Result</option>
+            <option>Compaction</option>
+            <option>Summary</option></select
+          ><span id="matches" class="tiny"></span>
+        </div>
+        <div id="summaries" class="tiny"></div>
+        <div class="panel" id="history"></div>
+        <div class="playbar">
+          <button id="previous" aria-label="Previous page">‹</button
+          ><span class="tiny" id="page"></span
+          ><button id="following" aria-label="Next page">›</button>
+        </div>
+      </div>
+      <section class="panel explain">
+        <h2>Supported files</h2>
+        <p>
+          Choose individual JSONL transcripts from your device. You can select
+          multiple files to combine them in chronological order. The file number
+          and original line identify each event.
+        </p>
+        <p>
+          Claude Code · project transcripts<br />Codex · session rollout
+          files<br />Antigravity · conversation transcripts
+        </p>
+        <p>
+          Only selected event types and text fields are indexed. Long text is
+          clipped to 6,000 characters per event. The local reviewer skips
+          private reasoning fields, embedded media and unsupported records. It
+          cannot determine why a particular decision was made.
+        </p>
+      </section>
+      <footer>
+        BlackBox &nbsp; / &nbsp; Private workspace
+        <span>Clear the review before screen sharing.</span>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BlackBox · Swarm review</title>
+    <link rel="icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/swarm.css" />
+    <script defer src="/swarm.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="/"><img src="/icon.svg" alt="" />BlackBox</a>
+        <nav>
+          <a href="/#replay">Replay</a><a href="/#benchmark">Benchmark</a
+          ><a href="/swarm" class="active">Swarm</a
+          ><a href="/local">Local review</a>
+        <a href="/demo" class="demoLink">Demo</a></nav>
+        <button class="status" id="status">
+          <i></i><span>Checking Savant</span>
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <div class="eyebrow"><b>SWARM REVIEW</b> / SYNTHETIC BENCHMARK</div>
+          <h1>100 agents, 90 hidden incidents</h1>
+          <p>
+            Two reports reveal each mistake. How many can a single reviewer
+            connect?
+          </p>
+        </div>
+        <div class="actions">
+          <button id="export" disabled>Export JSON</button
+          ><button class="primary" id="run" disabled>Run Savant ↗</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <label
+          >Archive<select id="size">
+            <option value="1000">1,000 events</option>
+            <option value="6000" selected>6,000 events</option>
+            <option value="20000">20,000 events</option>
+          </select></label
+        >
+        <label
+          >Short &amp; RAG budget<select id="budget">
+            <option value="4096">4,096 tokens</option>
+            <option value="32768" selected>32,768 tokens</option>
+            <option value="131072">131,072 tokens</option>
+          </select></label
+        >
+        <label
+          >Seed<select id="seed">
+            <option>37</option>
+            <option>91</option>
+            <option>156</option>
+          </select></label
+        >
+        <button id="inputs" disabled>Inspect inputs</button>
+        <span class="tiny push" id="state" role="status"
+          >Building archive…</span
+        >
+      </div>
+      <div id="cards"></div>
+      <p class="explain">
+        <b id="unique"></b> Coverage counts incidents with both reports in
+        context. Only a live review measures how many Savant finds.
+      </p>
+      <section class="investigate">
+        <div class="panel">
+          <div class="panelhead">
+            <h2>Simulated agents</h2>
+            <button id="reset">All agents</button>
+          </div>
+          <div class="pad">
+            <div id="agents"></div>
+            <p class="tiny" id="legend">
+              Brighter cells have more incidents. Select an agent to filter.
+            </p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panelhead">
+            <h2>Incident explorer</h2>
+            <div class="step">
+              <button id="prev" aria-label="Previous incident">←</button
+              ><span class="tiny" id="counter"></span
+              ><button id="next" aria-label="Next incident">→</button>
+            </div>
+          </div>
+          <div class="pad">
+            <div class="filters">
+              <select id="category" aria-label="Category"></select>
+              <select id="lens" aria-label="Evidence filter">
+                <option value="all">All evidence</option>
+                <option value="full">Full archive only</option>
+                <option value="rag">RAG recovers pair</option>
+                <option value="recent">Recent has pair</option>
+              </select>
+            </div>
+            <div id="case" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+      <section class="panel breakdown">
+        <div class="panelhead">
+          <h2>Coverage by category</h2>
+          <span class="tiny">Complete pairs</span>
+        </div>
+        <div id="detail"></div>
+      </section>
+      <section id="reviews"></section>
+      <details class="panel pad">
+        <summary>How the comparison works</summary>
+        <p>
+          Each fictional ticket has two reports from different agents.
+          Compatible tickets share the same vocabulary. The seed fixes the
+          timeline and the answer key stays local.
+        </p>
+        <p>
+          Short context keeps the newest uninterrupted sequence. RAG searches
+          ticket pairs with BM25, alternating between six category queries. Both
+          use the same transcript budget estimated with cl100k_base. Full
+          context includes every event.
+        </p>
+        <p>
+          All three live requests use subq-savant-1.4, identical instructions
+          and the same response schema. A hit requires the correct category and
+          both visible event IDs in order. Repeated or unsupported answers count
+          as false positives. The explanation is available for inspection and is
+          unscored.
+        </p>
+      </details>
+      <footer>
+        BlackBox · Fictional print software project
+        <a href="/local">Private local review ↗</a>
+      </footer>
+    </main>
+    <dialog id="viewer">
+      <div class="panelhead">
+        <h2>Request preview</h2>
+        <button id="close">Close</button>
+      </div>
+      <div class="pad">
+        <select id="method" aria-label="Inspect method">
+          <option value="recent">Short context</option>
+          <option value="rag">Ticket RAG</option>
+          <option value="full">Full context</option>
+        </select>
+        <button id="save">Save request JSON</button>
+        <pre id="transcript"></pre>
+      </div>
+    </dialog>
+    <dialog id="setup">
+      <form method="dialog">
+        <h2>Connect Savant</h2>
+        <p>
+          From the BlackBox directory, run this command in your own terminal and
+          enter your SubQ key there.
+        </p>
+        <code>.venv/bin/python configure.py</code>
+        <p>
+          The local server reads the key on demand. Run Savant sends three
+          synthetic transcripts to SubQ and may incur usage charges. Private
+          sessions stay on this device.
+        </p>
+        <button class="primary">Close</button>
+      </form>
+    </dialog>
+  </body>
+</html>

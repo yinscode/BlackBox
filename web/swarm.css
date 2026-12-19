@@ -1,0 +1,287 @@
+#cards,
+.investigate {
+  display: grid;
+  gap: 16px;
+}
+#cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#cards article {
+  padding: 18px 21px;
+}
+#cards h2,
+.meterline,
+.ticket,
+.step,
+.filters,
+.flags,
+.reporthead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#cards h2,
+.meterline,
+.ticket,
+.reporthead {
+  justify-content: space-between;
+}
+#cards h2 span {
+  letter-spacing: 0;
+}
+.meterline {
+  margin: 12px 0 8px;
+}
+.meterline strong {
+  color: var(--tone);
+  font-size: 34px;
+  line-height: 1.13;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+.meterline small {
+  font-size: 17px;
+  color: var(--soft);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.bar {
+  height: 6px;
+  background: #383c3e;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.bar div {
+  height: 100%;
+  background: var(--tone);
+}
+.score {
+  font-weight: 400;
+  letter-spacing: normal;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #cdd3d4;
+}
+.explain {
+  padding: 0;
+  margin: 12px 0 23px;
+  font-size: 13px;
+}
+.investigate {
+  grid-template-columns: minmax(345px, 0.84fr) 1.6fr;
+}
+#agents {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 5px;
+}
+#agents button {
+  padding: 0;
+  aspect-ratio: 1;
+  font: 11px var(--mono);
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--accent) var(--power), #272c2c);
+  color: #effce0;
+}
+#agents button:disabled {
+  color: #a2a9aa;
+}
+#agents button.lit {
+  color: #102006;
+}
+#agents button:hover:not(:disabled),
+#agents .marked {
+  border-color: white;
+}
+#agents button.chosen {
+  outline: 2px solid white;
+  outline-offset: 1px;
+}
+#legend {
+  margin-top: 12px;
+}
+#reset,
+.step button {
+  font-size: 13px;
+  padding: 4px 9px;
+}
+.step {
+  gap: 12px;
+}
+.filters select {
+  max-width: 100%;
+  flex: auto;
+}
+.ticket {
+  margin: 22px 0 14px;
+}
+.ticket h3 {
+  font-size: 18px;
+}
+.report {
+  background: #121516;
+  padding: 14px 16px;
+  border-radius: 9px;
+  border-left: 3px solid #798284;
+}
+.reporthead b {
+  color: var(--accent);
+  font: 13px var(--mono);
+}
+.report p {
+  margin-top: 5px;
+  color: #e2e6e7;
+  font-size: 15px;
+}
+.gap {
+  border-left: 1px dashed #697370;
+  margin-left: 18px;
+  padding: 9px 15px;
+}
+.flags {
+  margin-top: 16px;
+  gap: 8px;
+}
+.flags span {
+  font-size: 12px;
+  padding: 5px 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--soft);
+}
+.flags span.yes {
+  color: var(--tone);
+  background: #202623;
+}
+.breakdown,
+details {
+  margin-top: 18px;
+}
+#detail {
+  overflow: auto;
+}
+#detail table {
+  min-width: 500px;
+}
+#detail th,
+#detail td {
+  padding: 10px 20px;
+  text-align: right;
+}
+#detail tr > :first-child {
+  text-align: left;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+details p,
+dialog p {
+  margin: 12px 0;
+}
+dialog {
+  width: min(430px, 94%);
+  padding: 24px;
+  color: var(--ink);
+}
+dialog code {
+  display: block;
+  padding: 10px;
+  background: var(--base);
+  color: var(--accent);
+}
+#reviews ol {
+  max-height: 330px;
+  overflow: auto;
+}
+#reviews li {
+  padding: 6px;
+  color: #bdc6c8;
+  overflow-wrap: anywhere;
+}
+#state {
+  color: var(--accent);
+}
+@media (max-width: 950px) {
+  #cards article {
+    padding: 15px;
+  }
+  .investigate {
+    grid-template-columns: 0.95fr 1.3fr;
+  }
+  #agents {
+    gap: 3px;
+  }
+  .investigate .pad {
+    padding: 14px;
+  }
+}
+@media (max-width: 760px) {
+  #cards,
+  .investigate {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .investigate > div:first-child {
+    order: 2;
+  }
+  .panelhead {
+    padding: 12px;
+  }
+  .meterline {
+    margin: 5px 0;
+  }
+  .meterline strong {
+    font-size: 26px;
+  }
+  .ticket {
+    margin: 12px 0;
+  }
+  .step {
+    gap: 5px;
+  }
+  .toolbar {
+    gap: 9px;
+  }
+  .toolbar label {
+    font-size: 11px;
+  }
+  .toolbar select {
+    font-size: 11px;
+  }
+  #agents button {
+    font-size: 10px;
+  }
+}
+
+.explain b {
+  color: #e0e5e1;
+  font-weight: 550;
+}
+#inputs {
+  font-size: 13px;
+  padding: 7px 10px;
+}
+#viewer {
+  width: min(900px, 95vw);
+  padding: 0;
+}
+#viewer pre {
+  font: 13px/1.65 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 55vh;
+  overflow: auto;
+  color: #d5dbd9;
+}
+#viewer button {
+  font-size: 13px;
+}
+dialog {
+  overflow: auto;
+}

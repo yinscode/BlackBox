@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BlackBox · Session replay</title>
+    <link rel="icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="/"><img src="/icon.svg" alt="" />BlackBox</a>
+        <nav>
+          <a href="#replay" id="nav-replay">Replay</a
+          ><a href="#benchmark" id="nav-benchmark">Benchmark</a
+          ><a href="/swarm">Swarm</a><a href="/local">Local review</a>
+        <a href="/demo" class="demoLink">Demo</a></nav>
+        <button class="status" id="status">
+          <i></i><span>Checking Savant</span>
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <div class="eyebrow">
+            <b>CASE 01</b><span>/</span> SYNTHETIC HANDOFF
+          </div>
+          <h1 id="title">The feature that already shipped</h1>
+          <p id="subtitle">
+            An agent wants to rebuild thumbnail reuse. Can the next reviewer
+            find the earlier release?
+          </p>
+        </div>
+        <div class="actions"><button id="go" class="primary"></button></div>
+      </div>
+      <div class="toolbar">
+        <label
+          >Archive<select id="size">
+            <option value="100">310 events</option>
+            <option value="2000" selected>6,010 events</option>
+            <option value="10000">30,010 events</option>
+          </select></label
+        >
+        <label
+          >Evidence<select id="layout">
+            <option value="spread">Distributed</option>
+            <option value="original">Original order</option>
+          </select></label
+        >
+        <label
+          >Short &amp; RAG budget<select id="budget">
+            <option value="4096">4K tokens</option>
+            <option selected value="32768">32K tokens</option>
+            <option value="131072">128K tokens</option>
+          </select></label
+        >
+        <div class="push tiny" id="count">Preparing archive…</div>
+      </div>
+      <div id="notice" role="status"></div>
+      <div id="content" hidden>
+        <section id="replay-view">
+          <div class="panel">
+            <div class="panelhead">
+              <h2>Context coverage</h2>
+              <div class="legend">
+                <span class="dot"></span>Included
+                <span class="diamond">◆</span> Key evidence
+              </div>
+            </div>
+            <div
+              id="tracks"
+              title="Bars group the event timeline. Height represents the longest event in each group. Select a position to inspect it."
+            ></div>
+            <div class="playbar">
+              <button id="back" aria-label="Previous event">‹</button
+              ><button id="play" aria-label="Play key events">▶</button
+              ><button id="next" aria-label="Next event">›</button>
+              <div class="tiny" id="pos"></div>
+              <input
+                id="seek"
+                type="range"
+                min="1"
+                aria-label="Event number"
+              /><button id="end">Handoff ↗</button>
+            </div>
+          </div>
+          <div class="split">
+            <section class="panel">
+              <div class="panelhead">
+                <h2>Key events</h2>
+                <span class="tiny" id="keycount"></span>
+              </div>
+              <div id="timeline"></div>
+            </section>
+            <section>
+              <div class="panel" id="inspect"></div>
+              <div class="panel" id="clues"></div>
+            </section>
+          </div>
+        </section>
+        <section id="benchmark-view" hidden>
+          <div class="panel summary">
+            <div class="panelhead">
+              <h2>Evidence available to each method</h2>
+              <button class="textbtn" id="download">Export results ↓</button>
+            </div>
+            <div id="matrix"></div>
+          </div>
+          <div id="compare"></div>
+          <div class="panel explain">
+            <h2>How to read this comparison</h2>
+            <p>
+              The archive is fictional. The original order puts the release
+              records first. Distributed mode spaces them between complete work
+              orders. Each reviewer gets the same final question.
+            </p>
+            <p>
+              Short context keeps the newest complete events. RAG searches
+              overlapping 12-event passages with BM25 using the final four
+              events, then restores chronological order. Both use the selected
+              budget. Full context includes every event in one request.
+            </p>
+            <p>
+              Evidence coverage counts checks with all required source IDs
+              present. The local answer checks also require matching text and
+              citations. Inspect answers for meaning and false positives. Input
+              estimates use cl100k_base for transcript text. Live usage comes
+              from SubQ.
+            </p>
+          </div>
+        </section>
+      </div>
+      <footer>
+        BlackBox &nbsp; / &nbsp; Local workspace
+        <span>Fictional data only · No session files attached</span>
+      </footer>
+    </main>
+    <dialog id="settings">
+      <div class="panelhead">
+        <h2>Savant connection</h2>
+        <button class="textbtn" id="close">Close ✕</button>
+      </div>
+      <div class="pad">
+        <p id="keyinfo"></p>
+        <p>
+          Set <code>SUBQ_API_KEY</code> in the server’s <code>.env</code> file
+          or environment. The key stays on the server. BlackBox checks the file
+          again before each run.
+        </p>
+        <p>
+          One run sends three generated transcripts to SubQ. Provider charges
+          may apply. Your local review files cannot be attached.
+        </p>
+        <button id="refresh" class="primary">Check configuration</button>
+      </div>
+    </dialog>
+    <dialog id="preview">
+      <div class="panelhead">
+        <h2 id="preview-title"></h2>
+        <button class="textbtn" id="close-preview">Close ✕</button>
+      </div>
+      <pre id="sent"></pre>
+      <div id="fingerprint" class="tiny"></div>
+      <div class="playbar">
+        <button id="prev-page" aria-label="Previous 40 records">‹</button
+        ><span id="range" class="tiny"></span
+        ><button id="more-page" aria-label="Next 40 records">›</button>
+      </div>
+    </dialog>
+  </body>
+</html>
