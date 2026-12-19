@@ -90,7 +90,12 @@ with (
     assert "streaming retry" in p.locator("#about").inner_text()
     p.click("#close")
     assert all(u.startswith(base + "/") and "/api/" not in u for u in requests)
-    p.click("#nav-verify")
+
+    def open_tab(tab):
+        p.click("#nav-" + tab)
+        p.locator(f"#{tab}View").wait_for(state="visible")
+
+    open_tab("verify")
     assert p.locator("#dots button").count() == 97
     assert "84 kept" in p.locator("#tradeoff").inner_text()
     assert "Ticket IDs match" in p.locator("#claimDetail").inner_text()
@@ -101,7 +106,7 @@ with (
     p.locator("#threshold").press("PageUp")
     assert "87 kept" in p.locator("#tradeoff").inner_text()
     p.click("#resetCut")
-    p.click("#nav-prevent")
+    open_tab("prevent")
     assert p.locator("#liveControls").is_hidden()
     assert all("/api/" not in u for u in requests)
     with (
@@ -122,14 +127,14 @@ with (
     requests.clear()
     p.goto((ROOT / "web/BlackBox-Demo.html").as_uri())
     assert p.locator(".save").is_hidden()
-    p.click("#nav-prevent")
+    open_tab("prevent")
     assert p.locator("#openLive").count() == 0
     for button in p.locator("#scenarios button").all():
         button.click()
         assert "Pause" in p.locator("#gate").inner_text()
         p.locator("#alternatives button").last.click()
         assert "Allow" in p.locator("#gate").inner_text()
-    p.click("#nav-verify")
+    open_tab("verify")
     p.select_option("#findFilter", "wrong")
     assert p.locator("#dots button").count() == 10
     assert p.locator("#dots .caught").count() == 10
@@ -139,7 +144,7 @@ with (
     for w, h in [(320, 700), (390, 844), (768, 980), (1280, 720), (1440, 900)]:
         p.set_viewport_size({"width": w, "height": h})
         for tab in ["prevent", "verify", "investigate"]:
-            p.click("#nav-" + tab)
+            open_tab(tab)
             assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
         p.keyboard.press("r")
         for i in range(5):
