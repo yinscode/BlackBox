@@ -56,6 +56,7 @@ async function review(revised) {
     if (epoch !== ownEpoch) return;
     const risk = response.answers[revised ? "option_2" : "option_1"];
     const pause = risk >= 0.5;
+    const earlier = RECORD.reports[scenario.before];
     decisions++;
     get("count").textContent = decisions + " decisions";
     get("status").textContent = get("live").checked
@@ -89,6 +90,9 @@ async function review(revised) {
         " · " +
         (get("live").checked ? "live" : "recorded"),
     );
+    const evidence = document.createElement("p");
+    evidence.textContent = "Earlier report #" + scenario.before + " · " + earlier.text;
+    get("review").insertBefore(evidence, get("revise"));
     get("revise").onclick = () => review(!revision);
     get("advance").onclick = () => {
       phase++;
