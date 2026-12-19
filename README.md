@@ -1,5 +1,7 @@
 # BlackBox
 
+[Try the interactive demo](https://yinscode.github.io/BlackBox/) with recorded synthetic results. The hosted demo includes Investigate, Prevent, Verify, Holdout and Swarm.
+
 BlackBox compares what a reviewer can see across 100 simulated agents or a single handoff. Its local review page also helps you find repeated work, corrections and recurring errors in Claude Code, Codex and Antigravity transcripts.
 
 ## Hackathon replay
@@ -186,3 +188,7 @@ The Snap verification questions follow the previously used rubric and receive Sa
 Open [Swarm simulation](http://127.0.0.1:8731/simulation) to watch generated agent activity. The supervisor pauses on six predefined synthetic scenarios. Revise a plan to compare its decision with the original. The activity is a browser simulation. Recorded mode uses measured Snap scores. Checking **Use fresh Snap decisions** sends the selected fixed synthetic scenario to the established local endpoint. The simulation changes no source project files.
 
 The simulation reuses the six development examples. The independent benchmark uses the two holdout seeds. Only generated reports and model findings reach the provider.
+
+## GitHub Pages
+
+GitHub Actions publishes only the committed self-contained demo as index.html, plus a .nojekyll marker. Run python3 tools/build_pages.py to inspect the local deployment bundle in the ignored _site directory. The hosted demo uses embedded synthetic records and recorded responses. Its content security policy sets connect-src to none. The local server provides the separate live API features.
