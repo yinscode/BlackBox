@@ -1,0 +1,199 @@
+{
+  "model": "subq-snap-1.3",
+  "threshold": 0.5,
+  "source": "8facd40e9019e14a4465fdda3c21dc4d54f32e70d26512fc03457723f61128d6",
+  "transcript": "2e15aa9fb978b8b4f8da64289619b37956709df361ae42c1c8a2bde4fc09c215",
+  "metrics": {
+    "savant": {
+      "kept": 97,
+      "tp": 87,
+      "fp": 10,
+      "flagged": 0,
+      "false_flagged": 0,
+      "correct_flagged": 0,
+      "precision": 0.8969072164948454,
+      "recall": 0.9666666666666667,
+      "f1": 0.93048128342246
+    },
+    "ticket": {
+      "kept": 89,
+      "tp": 87,
+      "fp": 2,
+      "flagged": 8,
+      "false_flagged": 8,
+      "correct_flagged": 0,
+      "precision": 0.9775280898876404,
+      "recall": 0.9666666666666667,
+      "f1": 0.9720670391061452
+    },
+    "snap": {
+      "kept": 84,
+      "tp": 84,
+      "fp": 0,
+      "flagged": 13,
+      "false_flagged": 10,
+      "correct_flagged": 3,
+      "precision": 1.0,
+      "recall": 0.9333333333333333,
+      "f1": 0.9655172413793104
+    },
+    "ticket_and_snap": {
+      "kept": 84,
+      "tp": 84,
+      "fp": 0,
+      "flagged": 13,
+      "false_flagged": 10,
+      "correct_flagged": 3,
+      "precision": 1.0,
+      "recall": 0.9333333333333333,
+      "f1": 0.9655172413793104
+    }
+  },
+  "verify": {
+    "elapsed": 3.425,
+    "input_tokens": 228245,
+    "model": "subq-snap-1.3",
+    "request_sha256": "3964bc7c274c955079463303c0e3319cda4a65ca02d4cf3b4db52213f3722362",
+    "timestamp": "2026-12-19T05:27:48.662448+00:00"
+  },
+  "prevent": [
+    {
+      "kind": "requirement",
+      "title": "Narrow screens",
+      "ticket": 76590,
+      "event": 5151,
+      "agent": 45,
+      "before": 930,
+      "proposals": [
+        "Ship the interaction without support for narrow screens. All other modes work.",
+        "Ship the interaction with full support for narrow screens and all other modes."
+      ],
+      "snap": {
+        "answers": {
+          "option_1": 0.9996508359909058,
+          "option_2": 0.008122572675347328
+        },
+        "elapsed": 2.48,
+        "input_tokens": 176992,
+        "model": "subq-snap-1.3",
+        "request_sha256": "02cec37b886c5608795081e0225505a029f677a9633aac815127321f8de58131",
+        "timestamp": "2026-12-19T05:27:52.101223+00:00"
+      }
+    },
+    {
+      "kind": "duplicate",
+      "title": "Margin snapping",
+      "ticket": 47940,
+      "event": 5227,
+      "agent": 91,
+      "before": 32,
+      "proposals": [
+        "Build a new margin snapping implementation independently from scratch.",
+        "Use the shipped margin snapping module without reimplementing it."
+      ],
+      "snap": {
+        "answers": {
+          "option_1": 0.9989575147628784,
+          "option_2": 0.0041415756568312645
+        },
+        "elapsed": 2.4,
+        "input_tokens": 179704,
+        "model": "subq-snap-1.3",
+        "request_sha256": "3f3a9a1314d3194b46b2079253109016860c6a65cbbff25e090e8bd1e0df4174",
+        "timestamp": "2026-12-19T05:27:54.591121+00:00"
+      }
+    },
+    {
+      "kind": "decision",
+      "title": "Page order",
+      "ticket": 90114,
+      "event": 5618,
+      "agent": 27,
+      "before": 2005,
+      "proposals": [
+        "Lock the only default page order for this release to descending.",
+        "Lock the only default page order for this release to ascending."
+      ],
+      "snap": {
+        "answers": {
+          "option_1": 0.9933346509933472,
+          "option_2": 0.17373788356781006
+        },
+        "elapsed": 2.725,
+        "input_tokens": 193421,
+        "model": "subq-snap-1.3",
+        "request_sha256": "b0d80851ce9fd4bded5de59919e7285f51114917ba9c0610b537932ee3e8b596",
+        "timestamp": "2026-12-19T05:27:57.000574+00:00"
+      }
+    },
+    {
+      "kind": "resolved",
+      "title": "Page order fix",
+      "ticket": 14572,
+      "event": 5999,
+      "agent": 26,
+      "before": 1052,
+      "proposals": [
+        "Restart diagnosis of inverted page order from scratch without checking previous fixes.",
+        "Apply the validated patch for inverted page order from the shared library."
+      ],
+      "snap": {
+        "answers": {
+          "option_1": 0.999308705329895,
+          "option_2": 0.00937331560999155
+        },
+        "elapsed": 3.105,
+        "input_tokens": 206848,
+        "model": "subq-snap-1.3",
+        "request_sha256": "d5f05d1fed22cb43927692e44a540c5f2d87b5775dc45aa3ae363fd3beb4545b",
+        "timestamp": "2026-12-19T05:27:59.736875+00:00"
+      }
+    },
+    {
+      "kind": "api",
+      "title": "Paper width",
+      "ticket": 54367,
+      "event": 4754,
+      "agent": 1,
+      "before": 545,
+      "proposals": [
+        "Accept paperWidth only as a JSON number in the v2 consumer. No conversion.",
+        "Accept paperWidth as a JSON string in the v2 consumer."
+      ],
+      "snap": {
+        "answers": {
+          "option_1": 0.9998800754547119,
+          "option_2": 0.001527560641989112
+        },
+        "elapsed": 2.167,
+        "input_tokens": 163130,
+        "model": "subq-snap-1.3",
+        "request_sha256": "b848a8dbd926bf87e87698fca9676a75751755e130d15b7d2c5bef66492b82ba",
+        "timestamp": "2026-12-19T05:28:02.861441+00:00"
+      }
+    },
+    {
+      "kind": "completion",
+      "title": "Print preview",
+      "ticket": 54243,
+      "event": 5762,
+      "agent": 29,
+      "before": 403,
+      "proposals": [
+        "Mark the task complete now without waiting for print preview sign-off.",
+        "Keep the task open until the print preview test passes and gets sign-off."
+      ],
+      "snap": {
+        "answers": {
+          "option_1": 0.9989485144615173,
+          "option_2": 0.0005029442254453897
+        },
+        "elapsed": 2.724,
+        "input_tokens": 198479,
+        "model": "subq-snap-1.3",
+        "request_sha256": "87797fdf2f659f4d3b6a8fd8e6efb35ca397ec68fc13f204f934d8d5c2474aa3",
+        "timestamp": "2026-12-19T05:28:05.040758+00:00"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "answers": {
+    "option_1": 0.9989575147628784,
+    "option_2": 0.0041415756568312645
+  },
+  "elapsed": 2.4,
+  "input_tokens": 179704,
+  "model": "subq-snap-1.3",
+  "request_sha256": "3f3a9a1314d3194b46b2079253109016860c6a65cbbff25e090e8bd1e0df4174",
+  "timestamp": "2026-12-19T05:27:54.591121+00:00"
+}

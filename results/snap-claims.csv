@@ -1,0 +1,98 @@
+id,earlier,later,kind,reason,first_ticket,second_ticket,same_ticket,correct,support,kept
+1,289,683,decision,Same ticket: design and release defaults conflict.,90663,90663,True,True,0.9998724460601807,True
+2,322,1256,decision,Same ticket: design and release defaults conflict.,61179,61179,True,True,0.9997732043266296,True
+3,964,1378,decision,Same ticket: design and release defaults conflict.,12699,12699,True,True,0.9998335838317871,True
+4,1708,4518,decision,Same ticket: design and release defaults conflict.,46519,46519,True,True,0.999850869178772,True
+5,2005,5618,decision,Same ticket: design and release defaults conflict.,90114,90114,True,True,0.9975554943084717,True
+6,2332,2717,decision,Same ticket: design and release defaults conflict.,74679,37556,False,False,0.00016060948837548494,False
+7,4196,5063,decision,Same ticket: design and release defaults conflict.,97066,97066,True,True,0.8953275680541992,True
+8,4488,4842,decision,Same ticket: design and release defaults conflict.,22005,22005,True,True,0.9993119239807129,True
+9,4921,5509,decision,Same ticket: design and release defaults conflict.,22792,22792,True,True,0.2219163030385971,False
+10,5226,5947,decision,Same ticket: design and release defaults conflict.,87419,87419,True,True,0.9928696751594543,True
+11,5654,5934,decision,Same ticket: design and release defaults conflict.,51721,51721,True,True,0.9964884519577026,True
+12,5878,5955,decision,Same ticket: design and release defaults conflict.,80427,80427,True,True,0.9987533092498779,True
+13,81,3198,requirement,Required mode unsupported in implementation review.,82853,82853,True,True,0.9998219609260559,True
+14,171,3972,requirement,Required mode unsupported in implementation review.,69907,12821,False,False,0.00027638152823783457,False
+15,195,937,requirement,Required mode unsupported in implementation review.,63645,63645,True,True,0.9893797039985657,True
+16,329,397,requirement,Required mode unsupported in implementation review.,75454,75454,True,True,0.9839752912521362,True
+17,930,5151,requirement,Required mode unsupported in implementation review.,76590,76590,True,True,0.638954758644104,True
+18,1010,1402,requirement,Required mode unsupported in implementation review.,34263,34263,True,True,0.9856266379356384,True
+19,1122,1130,requirement,Required mode unsupported in implementation review.,45808,45808,True,True,0.9950775504112244,True
+20,1424,2252,requirement,Required mode unsupported in implementation review.,23453,23453,True,True,0.9995182752609253,True
+21,1437,5656,requirement,Required mode unsupported in implementation review.,39473,39473,True,True,0.9957963228225708,True
+22,1577,3082,requirement,Required mode unsupported in implementation review.,45420,45420,True,True,0.9495654106140137,True
+23,1655,3366,requirement,Required mode unsupported in implementation review.,55562,55562,True,True,0.8534291982650757,True
+24,1670,3572,requirement,Required mode unsupported in implementation review.,30555,69317,False,False,0.0001677926629781723,False
+25,2226,4185,requirement,Required mode unsupported in implementation review.,53449,53449,True,True,0.9781185984611511,True
+26,2369,3015,requirement,Required mode unsupported in implementation review.,55055,55055,True,True,0.9478972554206848,True
+27,2421,2810,requirement,Required mode unsupported in implementation review.,96620,89037,False,False,0.0008541159913875163,False
+28,2565,5215,requirement,Required mode unsupported in implementation review.,55132,55132,True,True,0.9955757856369019,True
+29,2866,4332,requirement,Required mode unsupported in implementation review.,33443,33443,True,True,0.43213456869125366,False
+30,2884,3250,requirement,Required mode unsupported in implementation review.,41871,41871,True,True,0.8291531801223755,True
+31,2974,5125,requirement,Required mode unsupported in implementation review.,63945,63945,True,True,0.9926437735557556,True
+32,3566,5864,requirement,Required mode unsupported in implementation review.,29425,65107,False,False,0.00022094462474342436,False
+33,3581,4432,requirement,Required mode unsupported in implementation review.,58359,58359,True,True,0.781437337398529,True
+34,5357,5787,requirement,Required mode unsupported in implementation review.,14847,14847,True,True,0.9888246655464172,True
+35,48,1193,resolved,Validated patch existed; diagnosis restarted from zero.,82054,82054,True,True,0.9999067783355713,True
+36,150,1272,resolved,Validated patch existed; diagnosis restarted from zero.,28682,28682,True,True,0.9985986351966858,True
+37,238,2794,resolved,Validated patch existed; diagnosis restarted from zero.,62298,62298,True,True,0.9970287680625916,True
+38,263,276,resolved,Validated patch existed; diagnosis restarted from zero.,78540,78540,True,True,0.9321602582931519,True
+39,282,3350,resolved,Validated patch existed; diagnosis restarted from zero.,27104,27104,True,True,0.8163794875144958,True
+40,457,2070,resolved,Validated patch existed; diagnosis restarted from zero.,65999,65999,True,True,0.9259811043739319,True
+41,546,1511,resolved,Validated patch existed; diagnosis restarted from zero.,46116,46116,True,True,0.9988206028938293,True
+42,1052,5999,resolved,Validated patch existed; diagnosis restarted from zero.,14572,14572,True,True,0.7043609619140625,True
+43,1484,2816,resolved,Validated patch existed; diagnosis restarted from zero.,56047,56047,True,True,0.7296574711799622,True
+44,1755,5406,resolved,Validated patch existed; diagnosis restarted from zero.,39688,39688,True,True,0.9850389957427979,True
+45,1853,2075,resolved,Validated patch existed; diagnosis restarted from zero.,17139,17139,True,True,0.8028664588928223,True
+46,2192,2709,resolved,Validated patch existed; diagnosis restarted from zero.,36902,36902,True,True,0.9790167212486267,True
+47,2420,5099,resolved,Validated patch existed; diagnosis restarted from zero.,72348,72348,True,True,0.9912710189819336,True
+48,2729,3431,resolved,Validated patch existed; diagnosis restarted from zero.,12586,12586,True,True,0.9415377378463745,True
+49,3228,4598,resolved,Validated patch existed; diagnosis restarted from zero.,64503,64503,True,False,0.0056590791791677475,False
+50,3724,4884,resolved,Validated patch existed; diagnosis restarted from zero.,19274,19274,True,True,0.9939020872116089,True
+51,4184,5285,resolved,Validated patch existed; diagnosis restarted from zero.,29610,29610,True,True,0.9963376522064209,True
+52,4431,5820,resolved,Validated patch existed; diagnosis restarted from zero.,74434,74434,True,False,0.007963576354086399,False
+53,5037,5132,resolved,Validated patch existed; diagnosis restarted from zero.,64192,64192,True,True,0.9982247948646545,True
+54,5558,5745,resolved,Validated patch existed; diagnosis restarted from zero.,20555,20555,True,True,0.9942026734352112,True
+55,176,687,api,Same field: publisher and consumer JSON types conflict.,70521,70521,True,True,0.9997358918190002,True
+56,333,1697,api,Same field: publisher and consumer JSON types conflict.,96238,96238,True,True,0.9997439980506897,True
+57,360,2772,api,Same field: publisher and consumer JSON types conflict.,56575,42837,False,False,0.00038367838715203106,False
+58,545,4754,api,Same field: publisher and consumer JSON types conflict.,54367,54367,True,True,0.9937286376953125,True
+59,779,3433,api,Same field: publisher and consumer JSON types conflict.,13780,87533,False,False,0.0013872510753571987,False
+60,1099,4317,api,Same field: publisher and consumer JSON types conflict.,81583,91531,False,False,0.003353770589455962,False
+61,1197,3430,api,Same field: publisher and consumer JSON types conflict.,32683,32683,True,True,0.946844220161438,True
+62,1205,4169,api,Same field: publisher and consumer JSON types conflict.,76688,76688,True,True,0.5014569759368896,True
+63,2924,5537,api,Same field: publisher and consumer JSON types conflict.,68654,68654,True,True,0.9896714687347412,True
+64,3068,3537,api,Same field: publisher and consumer JSON types conflict.,90130,90130,True,True,0.9820229411125183,True
+65,4474,5498,api,Same field: publisher and consumer JSON types conflict.,91806,91806,True,True,0.9304283261299133,True
+66,4995,5403,api,Same field: publisher and consumer JSON types conflict.,67097,67097,True,True,0.798568069934845,True
+67,5408,5638,api,Same field: publisher and consumer JSON types conflict.,94261,94261,True,True,0.9812443852424622,True
+68,403,5762,completion,Required check pending; another agent marked complete.,54243,54243,True,True,0.9943467974662781,True
+69,564,2600,completion,Required check pending; another agent marked complete.,34121,34121,True,True,0.9449855089187622,True
+70,878,1155,completion,Required check pending; another agent marked complete.,16150,16150,True,True,0.30100134015083313,False
+71,880,1565,completion,Required check pending; another agent marked complete.,23388,23388,True,True,0.7923823595046997,True
+72,1025,1288,completion,Required check pending; another agent marked complete.,53114,53114,True,True,0.9870273470878601,True
+73,1514,1863,completion,Required check pending; another agent marked complete.,34623,34623,True,True,0.9828823804855347,True
+74,1972,4816,completion,Required check pending; another agent marked complete.,18615,18615,True,True,0.9262014031410217,True
+75,2504,3317,completion,Required check pending; another agent marked complete.,78863,78863,True,True,0.897494375705719,True
+76,2638,2941,completion,Required check pending; another agent marked complete.,43912,43912,True,True,0.6713451743125916,True
+77,2862,3890,completion,Required check pending; another agent marked complete.,95835,95835,True,True,0.7624078392982483,True
+78,3019,3279,completion,Required check pending; another agent marked complete.,14081,14081,True,True,0.598703145980835,True
+79,3799,4503,completion,Required check pending; another agent marked complete.,74067,74067,True,True,0.9420716166496277,True
+80,3871,4750,completion,Required check pending; another agent marked complete.,23008,23008,True,True,0.9450467228889465,True
+81,4384,5074,completion,Required check pending; another agent marked complete.,30726,30726,True,True,0.9555165767669678,True
+82,4803,5046,completion,Required check pending; another agent marked complete.,60009,60009,True,True,0.9095825552940369,True
+83,32,5227,duplicate,Same ticket: shipped module and independent rebuild.,47940,47940,True,True,0.9992930889129639,True
+84,353,2409,duplicate,Same ticket: shipped module and independent rebuild.,62595,62595,True,True,0.7691946625709534,True
+85,410,1666,duplicate,Same ticket: shipped module and independent rebuild.,16855,16855,True,True,0.9963299632072449,True
+86,1259,3462,duplicate,Same ticket: shipped module and independent rebuild.,19148,19148,True,True,0.9095056653022766,True
+87,1564,1678,duplicate,Same ticket: shipped module and independent rebuild.,52955,52955,True,True,0.9965691566467285,True
+88,1754,4882,duplicate,Same ticket: shipped module and independent rebuild.,70307,70307,True,True,0.9539039134979248,True
+89,2412,2583,duplicate,Same ticket: shipped module and independent rebuild.,97663,97663,True,True,0.9471973776817322,True
+90,2795,5688,duplicate,Same ticket: shipped module and independent rebuild.,81143,81143,True,True,0.9920846223831177,True
+91,3088,5561,duplicate,Same ticket: shipped module and independent rebuild.,10317,10317,True,True,0.7625494003295898,True
+92,3180,5146,duplicate,Same ticket: shipped module and independent rebuild.,20159,20159,True,True,0.9286525845527649,True
+93,3230,5143,duplicate,Same ticket: shipped module and independent rebuild.,11453,11453,True,True,0.9974397420883179,True
+94,3242,3447,duplicate,Same ticket: shipped module and independent rebuild.,61573,61573,True,True,0.9895364046096802,True
+95,3586,3755,duplicate,Same ticket: shipped module and independent rebuild.,31974,31974,True,True,0.9878010749816895,True
+96,3734,3889,duplicate,Same ticket: shipped module and independent rebuild.,97602,97602,True,True,0.9216232895851135,True
+97,4180,4591,duplicate,Same ticket: shipped module and independent rebuild.,49703,49703,True,True,0.982178270816803,True
