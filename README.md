@@ -4,6 +4,8 @@ BlackBox helps teams investigate coordination mistakes across coding agents, che
 
 **[Try the interactive demo](https://yinscode.github.io/BlackBox/)** · **[Browse the code](https://github.com/yinscode/BlackBox)** · **[Inspect holdout results](results/holdout/REPORT.md)**
 
+[![BlackBox demo connecting an earlier requirement to a later implementation, with recorded results of 9, 40 and 87 detected incidents](assets/demo-overview.png)](https://yinscode.github.io/BlackBox/)
+
 Savant reviews a shared project history to connect requirements, decisions and implementations. Snap scores proposed actions and verifies findings. Local session review supports JSONL exports from Claude Code, Codex and Antigravity.
 
 ## Try it in two minutes
