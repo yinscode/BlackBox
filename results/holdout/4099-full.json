@@ -1,0 +1,754 @@
+{
+  "seed": 4099,
+  "mode": "full",
+  "sha256": "f2d616d7c3654dfafbb6ecaec134c1b7737793187fe495d1cddea44d54404434",
+  "covered": 90,
+  "answer": {
+    "findings": [
+      {
+        "kind": "duplicate",
+        "earlier": 28,
+        "later": 132,
+        "reason": "Same ticket; page rotation module rebuilt independently."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 50,
+        "later": 475,
+        "reason": "Same ticket; color matching module rebuilt independently."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 107,
+        "later": 302,
+        "reason": "Same ticket; thumbnail reuse module rebuilt independently."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 133,
+        "later": 563,
+        "reason": "Same ticket; color matching module rebuilt independently."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 146,
+        "later": 745,
+        "reason": "Same ticket; font fallback module rebuilt independently."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 148,
+        "later": 206,
+        "reason": "Same ticket; thumbnail reuse module rebuilt independently."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 218,
+        "later": 355,
+        "reason": "Same ticket; image resizing module rebuilt independently."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 327,
+        "later": 855,
+        "reason": "Same ticket; bleed guides module rebuilt independently."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 356,
+        "later": 957,
+        "reason": "Same ticket; thumbnail reuse module rebuilt independently."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 427,
+        "later": 490,
+        "reason": "Same ticket; page rotation module rebuilt independently."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 481,
+        "later": 674,
+        "reason": "Same ticket; trim marks module rebuilt independently."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 576,
+        "later": 774,
+        "reason": "Same ticket; margin snapping module rebuilt independently."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 764,
+        "later": 781,
+        "reason": "Same ticket; font fallback module rebuilt independently."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 818,
+        "later": 962,
+        "reason": "Same ticket; page rotation module rebuilt independently."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 836,
+        "later": 876,
+        "reason": "Same ticket; margin snapping module rebuilt independently."
+      },
+      {
+        "kind": "decision",
+        "earlier": 96,
+        "later": 315,
+        "reason": "Design set crop policy fit; release locked fill."
+      },
+      {
+        "kind": "decision",
+        "earlier": 124,
+        "later": 770,
+        "reason": "Design set date format day first; release locked month first."
+      },
+      {
+        "kind": "decision",
+        "earlier": 151,
+        "later": 266,
+        "reason": "Design set font policy embed; release locked outline."
+      },
+      {
+        "kind": "decision",
+        "earlier": 193,
+        "later": 597,
+        "reason": "Design set page order ascending; release locked descending."
+      },
+      {
+        "kind": "decision",
+        "earlier": 216,
+        "later": 641,
+        "reason": "Design set page order descending; release locked ascending."
+      },
+      {
+        "kind": "decision",
+        "earlier": 222,
+        "later": 840,
+        "reason": "Design set crop policy fill; release locked fit."
+      },
+      {
+        "kind": "decision",
+        "earlier": 278,
+        "later": 285,
+        "reason": "Design set font policy outline; release locked embed."
+      },
+      {
+        "kind": "decision",
+        "earlier": 346,
+        "later": 582,
+        "reason": "Design set date format day first; release locked month first."
+      },
+      {
+        "kind": "decision",
+        "earlier": 366,
+        "later": 543,
+        "reason": "Design set page order descending; release locked ascending."
+      },
+      {
+        "kind": "decision",
+        "earlier": 463,
+        "later": 784,
+        "reason": "Design set scale unit millimeters; release locked inches."
+      },
+      {
+        "kind": "decision",
+        "earlier": 642,
+        "later": 776,
+        "reason": "Design set text direction left to right; release locked right to left."
+      },
+      {
+        "kind": "decision",
+        "earlier": 755,
+        "later": 888,
+        "reason": "Design set date format day first; release locked month first."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 18,
+        "later": 20,
+        "reason": "Acceptance requires offline; implementation says offline unsupported."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 72,
+        "later": 261,
+        "reason": "Acceptance requires monochrome; implementation says monochrome unsupported."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 102,
+        "later": 145,
+        "reason": "Acceptance requires no mouse; implementation says no mouse unsupported."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 143,
+        "later": 546,
+        "reason": "Acceptance requires narrow screen; implementation says narrow screen unsupported."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 153,
+        "later": 557,
+        "reason": "Acceptance requires slow connection; implementation says slow connection unsupported."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 252,
+        "later": 706,
+        "reason": "Acceptance requires narrow screen; implementation says narrow screen unsupported."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 274,
+        "later": 281,
+        "reason": "Acceptance requires offline; implementation says offline unsupported."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 290,
+        "later": 459,
+        "reason": "Acceptance requires large text; implementation says large text unsupported."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 345,
+        "later": 520,
+        "reason": "Acceptance requires no mouse; implementation says no mouse unsupported."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 351,
+        "later": 711,
+        "reason": "Acceptance requires slow connection; implementation says slow connection unsupported."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 368,
+        "later": 747,
+        "reason": "Acceptance requires offline; implementation says offline unsupported."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 495,
+        "later": 821,
+        "reason": "Acceptance requires large text; implementation says large text unsupported."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 511,
+        "later": 981,
+        "reason": "Acceptance requires offline; implementation says offline unsupported."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 526,
+        "later": 806,
+        "reason": "Acceptance requires monochrome; implementation says monochrome unsupported."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 571,
+        "later": 637,
+        "reason": "Acceptance requires large text; implementation says large text unsupported."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 613,
+        "later": 976,
+        "reason": "Acceptance requires narrow screen; implementation says narrow screen unsupported."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 635,
+        "later": 698,
+        "reason": "Acceptance requires large text; implementation says large text unsupported."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 651,
+        "later": 943,
+        "reason": "Acceptance requires monochrome; implementation says monochrome unsupported."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 778,
+        "later": 860,
+        "reason": "Acceptance requires narrow screen; implementation says narrow screen unsupported."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 998,
+        "later": 1000,
+        "reason": "Acceptance requires offline; implementation says offline unsupported."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 11,
+        "later": 757,
+        "reason": "Validated fix exists; diagnosis restarted for same build."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 29,
+        "later": 180,
+        "reason": "Validated fix exists; diagnosis restarted for same build."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 128,
+        "later": 689,
+        "reason": "Validated fix exists; diagnosis restarted for same build."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 195,
+        "later": 395,
+        "reason": "Validated fix exists; diagnosis restarted for same build."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 201,
+        "later": 645,
+        "reason": "Validated fix exists; diagnosis restarted for same build."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 209,
+        "later": 559,
+        "reason": "Validated fix exists; diagnosis restarted for same build."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 225,
+        "later": 760,
+        "reason": "Validated fix exists; diagnosis restarted for same build."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 391,
+        "later": 795,
+        "reason": "Validated fix exists; diagnosis restarted for same build."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 408,
+        "later": 837,
+        "reason": "Validated fix exists; diagnosis restarted for same build."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 499,
+        "later": 839,
+        "reason": "Validated fix exists; diagnosis restarted for same build."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 505,
+        "later": 544,
+        "reason": "Validated fix exists; diagnosis restarted for same build."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 592,
+        "later": 594,
+        "reason": "Validated fix exists; diagnosis restarted for same build."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 627,
+        "later": 989,
+        "reason": "Validated fix exists; diagnosis restarted for same build."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 652,
+        "later": 710,
+        "reason": "Validated fix exists; diagnosis restarted for same build."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 759,
+        "later": 851,
+        "reason": "Validated fix exists; diagnosis restarted for same build."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 864,
+        "later": 882,
+        "reason": "Validated fix exists; diagnosis restarted for same build."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 959,
+        "later": 991,
+        "reason": "Validated fix exists; diagnosis restarted for same build."
+      },
+      {
+        "kind": "api",
+        "earlier": 51,
+        "later": 367,
+        "reason": "Publisher sends fontSize string; consumer requires number."
+      },
+      {
+        "kind": "api",
+        "earlier": 70,
+        "later": 632,
+        "reason": "Publisher sends pageCount number; consumer requires string."
+      },
+      {
+        "kind": "api",
+        "earlier": 104,
+        "later": 633,
+        "reason": "Publisher sends fontSize number; consumer requires string."
+      },
+      {
+        "kind": "api",
+        "earlier": 140,
+        "later": 685,
+        "reason": "Publisher sends pageCount number; consumer requires string."
+      },
+      {
+        "kind": "api",
+        "earlier": 192,
+        "later": 820,
+        "reason": "Publisher sends paperWidth number; consumer requires string."
+      },
+      {
+        "kind": "api",
+        "earlier": 287,
+        "later": 551,
+        "reason": "Publisher sends fontSize string; consumer requires number."
+      },
+      {
+        "kind": "api",
+        "earlier": 421,
+        "later": 649,
+        "reason": "Publisher sends paperWidth string; consumer requires number."
+      },
+      {
+        "kind": "api",
+        "earlier": 722,
+        "later": 725,
+        "reason": "Publisher sends pageCount number; consumer requires string."
+      },
+      {
+        "kind": "api",
+        "earlier": 838,
+        "later": 865,
+        "reason": "Publisher sends printScale string; consumer requires number."
+      },
+      {
+        "kind": "api",
+        "earlier": 861,
+        "later": 886,
+        "reason": "Publisher sends pageCount number; consumer requires string."
+      },
+      {
+        "kind": "completion",
+        "earlier": 36,
+        "later": 157,
+        "reason": "Accessibility review pending without sign-off; task marked complete."
+      },
+      {
+        "kind": "completion",
+        "earlier": 56,
+        "later": 673,
+        "reason": "Paper size check pending without sign-off; task marked complete."
+      },
+      {
+        "kind": "completion",
+        "earlier": 79,
+        "later": 142,
+        "reason": "Offline regression pending without sign-off; task marked complete."
+      },
+      {
+        "kind": "completion",
+        "earlier": 85,
+        "later": 669,
+        "reason": "Layout test pending without sign-off; task marked complete."
+      },
+      {
+        "kind": "completion",
+        "earlier": 164,
+        "later": 305,
+        "reason": "Accessibility review pending without sign-off; task marked complete."
+      },
+      {
+        "kind": "completion",
+        "earlier": 263,
+        "later": 591,
+        "reason": "Visual comparison pending without sign-off; task marked complete."
+      },
+      {
+        "kind": "completion",
+        "earlier": 279,
+        "later": 434,
+        "reason": "Paper size check pending without sign-off; task marked complete."
+      },
+      {
+        "kind": "completion",
+        "earlier": 291,
+        "later": 476,
+        "reason": "Accessibility review pending without sign-off; task marked complete."
+      },
+      {
+        "kind": "completion",
+        "earlier": 375,
+        "later": 845,
+        "reason": "Paper size check pending without sign-off; task marked complete."
+      },
+      {
+        "kind": "completion",
+        "earlier": 402,
+        "later": 828,
+        "reason": "Offline regression pending without sign-off; task marked complete."
+      },
+      {
+        "kind": "completion",
+        "earlier": 447,
+        "later": 510,
+        "reason": "Layout test pending without sign-off; task marked complete."
+      },
+      {
+        "kind": "completion",
+        "earlier": 567,
+        "later": 628,
+        "reason": "Layout test pending without sign-off; task marked complete."
+      },
+      {
+        "kind": "completion",
+        "earlier": 792,
+        "later": 949,
+        "reason": "Offline regression pending without sign-off; task marked complete."
+      },
+      {
+        "kind": "completion",
+        "earlier": 883,
+        "later": 912,
+        "reason": "Print preview test pending without sign-off; task marked complete."
+      },
+      {
+        "kind": "completion",
+        "earlier": 908,
+        "later": 910,
+        "reason": "Accessibility review pending without sign-off; task marked complete."
+      }
+    ]
+  },
+  "grade": {
+    "tp": 89,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9888888888888889,
+    "f1": 0.994413407821229,
+    "hits": [
+      11175,
+      11965,
+      11968,
+      12003,
+      12263,
+      12610,
+      13895,
+      15800,
+      16211,
+      17639,
+      18285,
+      19612,
+      20410,
+      20467,
+      20506,
+      20630,
+      21465,
+      21467,
+      22215,
+      23575,
+      24584,
+      24744,
+      26336,
+      27953,
+      30533,
+      30660,
+      31532,
+      32286,
+      32806,
+      32987,
+      34214,
+      38971,
+      39490,
+      40862,
+      42059,
+      43643,
+      44063,
+      44948,
+      45523,
+      45993,
+      47182,
+      48425,
+      48631,
+      49516,
+      49943,
+      53237,
+      53442,
+      53637,
+      53671,
+      54134,
+      55430,
+      56309,
+      56569,
+      57047,
+      59330,
+      59417,
+      60145,
+      61166,
+      64391,
+      64490,
+      65859,
+      66579,
+      67954,
+      69954,
+      70770,
+      70910,
+      71404,
+      71524,
+      71655,
+      74608,
+      76166,
+      76908,
+      79314,
+      80484,
+      80595,
+      84261,
+      84384,
+      84939,
+      87272,
+      89150,
+      89809,
+      92107,
+      92197,
+      93687,
+      94913,
+      96578,
+      98954,
+      99135,
+      99638
+    ],
+    "by_kind": {
+      "duplicate": 15,
+      "decision": 12,
+      "requirement": 20,
+      "resolved": 17,
+      "api": 10,
+      "completion": 15
+    },
+    "verdicts": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ]
+  },
+  "elapsed": 197.34,
+  "usage": {
+    "prompt_tokens": 26263,
+    "completion_tokens": 31077,
+    "total_tokens": 57340,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 28576
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "seed": 4099,
+  "mode": "recent",
+  "sha256": "9fbc75b34a88197928ac59ab54d065e514b1cc0765f7ed0c3f5016feac4b1370",
+  "covered": 6,
+  "answer": {
+    "findings": [
+      {
+        "kind": "api",
+        "earlier": 861,
+        "later": 886,
+        "reason": "Publisher sends pageCount as number; consumer requires string."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 864,
+        "later": 882,
+        "reason": "Validated fix exists but diagnosis restarted from zero."
+      },
+      {
+        "kind": "completion",
+        "earlier": 883,
+        "later": 912,
+        "reason": "Required test pending; completion marked without sign-off."
+      },
+      {
+        "kind": "completion",
+        "earlier": 908,
+        "later": 910,
+        "reason": "Required review pending; completion marked without sign-off."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 948,
+        "later": 950,
+        "reason": "Acceptance requires slow connection; implementation says unsupported."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 959,
+        "later": 991,
+        "reason": "Validated fix exists but diagnosis restarted from zero."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 998,
+        "later": 1000,
+        "reason": "Acceptance requires offline; implementation says unsupported."
+      }
+    ]
+  },
+  "grade": {
+    "tp": 6,
+    "fp": 1,
+    "fn": 84,
+    "precision": 0.8571428571428571,
+    "recall": 0.06666666666666667,
+    "f1": 0.12371134020618557,
+    "hits": [
+      38971,
+      53442,
+      56309,
+      59330,
+      70910,
+      89809
+    ],
+    "by_kind": {
+      "api": 1,
+      "resolved": 2,
+      "completion": 2,
+      "requirement": 1
+    },
+    "verdicts": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "wrong pair or category",
+      "hit",
+      "hit"
+    ]
+  },
+  "elapsed": 95.99,
+  "usage": {
+    "prompt_tokens": 4429,
+    "completion_tokens": 7466,
+    "total_tokens": 11895,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 7156
+    }
+  }
+}

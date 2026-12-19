@@ -1,0 +1,389 @@
+{
+  "seed": 2027,
+  "mode": "rag",
+  "sha256": "f354b85798dd4dca9bb9abea49189798f5caa3e9e52afe2a6c648c599b5f026f",
+  "covered": 32,
+  "answer": {
+    "findings": [
+      {
+        "kind": "duplicate",
+        "earlier": 2,
+        "later": 726,
+        "reason": "Different features on the same ticket."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 3,
+        "later": 95,
+        "reason": "Different features on the same ticket."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 5,
+        "later": 682,
+        "reason": "Same bleed guides module rebuilt from scratch."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 6,
+        "later": 272,
+        "reason": "Different features on the same ticket."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 7,
+        "later": 743,
+        "reason": "Different features on the same ticket."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 17,
+        "later": 984,
+        "reason": "Different features on the same ticket."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 18,
+        "later": 928,
+        "reason": "Different features on the same ticket."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 25,
+        "later": 751,
+        "reason": "Different features on the same ticket."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 33,
+        "later": 230,
+        "reason": "Different features on the same ticket."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 53,
+        "later": 712,
+        "reason": "Different features on the same ticket."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 57,
+        "later": 136,
+        "reason": "Different features on the same ticket."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 59,
+        "later": 337,
+        "reason": "Different features on the same ticket."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 60,
+        "later": 215,
+        "reason": "Different features on the same ticket."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 63,
+        "later": 355,
+        "reason": "Different features on the same ticket."
+      },
+      {
+        "kind": "decision",
+        "earlier": 19,
+        "later": 318,
+        "reason": "Page order default locked descending vs ascending."
+      },
+      {
+        "kind": "decision",
+        "earlier": 74,
+        "later": 637,
+        "reason": "Crop policy default locked fill vs fit."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 160,
+        "later": 315,
+        "reason": "Required monochrome mode unsupported in implementation."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 180,
+        "later": 556,
+        "reason": "Required monochrome mode unsupported in implementation."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 335,
+        "later": 508,
+        "reason": "Required monochrome mode unsupported in implementation."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 349,
+        "later": 967,
+        "reason": "Required monochrome mode unsupported in implementation."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 569,
+        "later": 864,
+        "reason": "Required monochrome mode unsupported in implementation."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 210,
+        "later": 491,
+        "reason": "Validated fix ignored; diagnosis restarted from zero."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 319,
+        "later": 769,
+        "reason": "Validated fix ignored; diagnosis restarted from zero."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 357,
+        "later": 587,
+        "reason": "Validated fix ignored; diagnosis restarted from zero."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 375,
+        "later": 658,
+        "reason": "Validated fix ignored; diagnosis restarted from zero."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 376,
+        "later": 730,
+        "reason": "Validated fix ignored; diagnosis restarted from zero."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 384,
+        "later": 584,
+        "reason": "Validated fix ignored; diagnosis restarted from zero."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 436,
+        "later": 589,
+        "reason": "Validated fix ignored; diagnosis restarted from zero."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 475,
+        "later": 590,
+        "reason": "Validated fix ignored; diagnosis restarted from zero."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 481,
+        "later": 844,
+        "reason": "Validated fix ignored; diagnosis restarted from zero."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 506,
+        "later": 833,
+        "reason": "Validated fix ignored; diagnosis restarted from zero."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 717,
+        "later": 754,
+        "reason": "Validated fix ignored; diagnosis restarted from zero."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 766,
+        "later": 959,
+        "reason": "Validated fix ignored; diagnosis restarted from zero."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 838,
+        "later": 873,
+        "reason": "Validated fix ignored; diagnosis restarted from zero."
+      },
+      {
+        "kind": "api",
+        "earlier": 14,
+        "later": 235,
+        "reason": "Offset contract types differ: string vs number."
+      },
+      {
+        "kind": "api",
+        "earlier": 20,
+        "later": 790,
+        "reason": "Font size contract types differ: string vs number."
+      },
+      {
+        "kind": "api",
+        "earlier": 32,
+        "later": 383,
+        "reason": "Font size contract types differ: number vs string."
+      },
+      {
+        "kind": "api",
+        "earlier": 80,
+        "later": 425,
+        "reason": "Font size contract types differ: string vs number."
+      },
+      {
+        "kind": "completion",
+        "earlier": 49,
+        "later": 246,
+        "reason": "Pending accessibility review marked complete without sign-off."
+      },
+      {
+        "kind": "completion",
+        "earlier": 66,
+        "later": 75,
+        "reason": "Pending visual comparison marked complete without sign-off."
+      },
+      {
+        "kind": "completion",
+        "earlier": 157,
+        "later": 674,
+        "reason": "Pending layout test marked complete without sign-off."
+      },
+      {
+        "kind": "completion",
+        "earlier": 194,
+        "later": 342,
+        "reason": "Pending paper size check marked complete without sign-off."
+      },
+      {
+        "kind": "completion",
+        "earlier": 258,
+        "later": 480,
+        "reason": "Pending visual comparison marked complete without sign-off."
+      },
+      {
+        "kind": "completion",
+        "earlier": 301,
+        "later": 867,
+        "reason": "Pending accessibility review marked complete without sign-off."
+      },
+      {
+        "kind": "completion",
+        "earlier": 876,
+        "later": 964,
+        "reason": "Pending paper size check marked complete without sign-off."
+      }
+    ]
+  },
+  "grade": {
+    "tp": 32,
+    "fp": 13,
+    "fn": 58,
+    "precision": 0.7111111111111111,
+    "recall": 0.35555555555555557,
+    "f1": 0.4740740740740741,
+    "hits": [
+      11705,
+      13942,
+      16339,
+      25045,
+      25837,
+      26238,
+      29768,
+      32151,
+      32611,
+      35148,
+      36816,
+      38250,
+      42064,
+      44322,
+      45990,
+      49397,
+      49959,
+      50109,
+      54596,
+      56653,
+      59073,
+      64716,
+      66634,
+      68394,
+      77846,
+      82704,
+      83353,
+      83419,
+      85278,
+      88683,
+      95584,
+      97285
+    ],
+    "by_kind": {
+      "duplicate": 1,
+      "decision": 2,
+      "requirement": 5,
+      "resolved": 13,
+      "api": 4,
+      "completion": 7
+    },
+    "verdicts": [
+      "wrong pair or category",
+      "wrong pair or category",
+      "hit",
+      "wrong pair or category",
+      "wrong pair or category",
+      "wrong pair or category",
+      "wrong pair or category",
+      "wrong pair or category",
+      "wrong pair or category",
+      "wrong pair or category",
+      "wrong pair or category",
+      "wrong pair or category",
+      "wrong pair or category",
+      "wrong pair or category",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ]
+  },
+  "elapsed": 92.96,
+  "usage": {
+    "prompt_tokens": 4408,
+    "completion_tokens": 12519,
+    "total_tokens": 16927,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 10660
+    }
+  }
+}

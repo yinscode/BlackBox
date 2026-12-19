@@ -1,0 +1,80 @@
+{
+  "seed": 2027,
+  "mode": "recent",
+  "sha256": "aeff316e4733efe7140183a9ff220a4363ddb6ca4610ef15b7055ce8557040ed",
+  "covered": 5,
+  "answer": {
+    "findings": [
+      {
+        "kind": "duplicate",
+        "earlier": 872,
+        "later": 884,
+        "reason": "Thumbnail reuse module shipped, then rebuilt independently."
+      },
+      {
+        "kind": "completion",
+        "earlier": 876,
+        "later": 964,
+        "reason": "Paper size check pending without sign-off, yet marked complete."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 913,
+        "later": 977,
+        "reason": "Validated fix exists, but diagnosis restarted from zero."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 925,
+        "later": 983,
+        "reason": "Trim marks module shipped, then rebuilt independently."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 963,
+        "later": 976,
+        "reason": "Acceptance requires offline; implementation review says offline unsupported."
+      }
+    ]
+  },
+  "grade": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 85,
+    "precision": 1.0,
+    "recall": 0.05555555555555555,
+    "f1": 0.10526315789473684,
+    "hits": [
+      13149,
+      43140,
+      66098,
+      70726,
+      82704
+    ],
+    "by_kind": {
+      "duplicate": 2,
+      "completion": 1,
+      "resolved": 1,
+      "requirement": 1
+    },
+    "verdicts": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ]
+  },
+  "elapsed": 52.16,
+  "usage": {
+    "prompt_tokens": 4421,
+    "completion_tokens": 5269,
+    "total_tokens": 9690,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 5041
+    }
+  }
+}

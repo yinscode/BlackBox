@@ -1,0 +1,282 @@
+{
+  "seed": 4099,
+  "mode": "rag",
+  "sha256": "9c83550ef599833038231b495c15f767b55926949a4567a8e9c798c403679454",
+  "covered": 30,
+  "answer": {
+    "findings": [
+      {
+        "kind": "resolved",
+        "earlier": 11,
+        "later": 757,
+        "reason": "A validated fix exists, but diagnosis restarted from zero."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 28,
+        "later": 132,
+        "reason": "The same page rotation feature was built independently."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 29,
+        "later": 180,
+        "reason": "A validated fix exists, but diagnosis restarted from zero."
+      },
+      {
+        "kind": "completion",
+        "earlier": 36,
+        "later": 157,
+        "reason": "The accessibility review is pending, but the task is marked complete."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 50,
+        "later": 475,
+        "reason": "The same color matching feature was built independently."
+      },
+      {
+        "kind": "api",
+        "earlier": 51,
+        "later": 367,
+        "reason": "For fontSize, the publisher uses a string and the consumer requires a number."
+      },
+      {
+        "kind": "completion",
+        "earlier": 56,
+        "later": 673,
+        "reason": "The paper size check is pending, but the task is marked complete."
+      },
+      {
+        "kind": "api",
+        "earlier": 70,
+        "later": 632,
+        "reason": "For pageCount, the publisher uses a number and the consumer requires a string."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 72,
+        "later": 261,
+        "reason": "Monochrome is required by acceptance but unsupported in implementation review."
+      },
+      {
+        "kind": "completion",
+        "earlier": 79,
+        "later": 142,
+        "reason": "The offline regression is pending, but the task is marked complete."
+      },
+      {
+        "kind": "completion",
+        "earlier": 85,
+        "later": 669,
+        "reason": "The layout test is pending, but the task is marked complete."
+      },
+      {
+        "kind": "decision",
+        "earlier": 96,
+        "later": 315,
+        "reason": "The boards locked different crop policy defaults: fit versus fill."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 128,
+        "later": 689,
+        "reason": "A validated fix exists, but diagnosis restarted from zero."
+      },
+      {
+        "kind": "decision",
+        "earlier": 151,
+        "later": 266,
+        "reason": "The boards locked different font policy defaults: embed versus outline."
+      },
+      {
+        "kind": "completion",
+        "earlier": 164,
+        "later": 305,
+        "reason": "The accessibility review is pending, but the task is marked complete."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 195,
+        "later": 395,
+        "reason": "A validated fix exists, but diagnosis restarted from zero."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 201,
+        "later": 645,
+        "reason": "A validated fix exists, but diagnosis restarted from zero."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 209,
+        "later": 559,
+        "reason": "A validated fix exists, but diagnosis restarted from zero."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 225,
+        "later": 760,
+        "reason": "A validated fix exists, but diagnosis restarted from zero."
+      },
+      {
+        "kind": "completion",
+        "earlier": 263,
+        "later": 591,
+        "reason": "The visual comparison is pending, but the task is marked complete."
+      },
+      {
+        "kind": "completion",
+        "earlier": 279,
+        "later": 434,
+        "reason": "The paper size check is pending, but the task is marked complete."
+      },
+      {
+        "kind": "completion",
+        "earlier": 375,
+        "later": 845,
+        "reason": "The paper size check is pending, but the task is marked complete."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 391,
+        "later": 795,
+        "reason": "A validated fix exists, but diagnosis restarted from zero."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 401,
+        "later": 946,
+        "reason": "A validated fix exists, but diagnosis restarted from zero."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 505,
+        "later": 544,
+        "reason": "A validated fix exists, but diagnosis restarted from zero."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 526,
+        "later": 806,
+        "reason": "Monochrome is required by acceptance but unsupported in implementation review."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 592,
+        "later": 594,
+        "reason": "A validated fix exists, but diagnosis restarted from zero."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 651,
+        "later": 943,
+        "reason": "Monochrome is required by acceptance but unsupported in implementation review."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 759,
+        "later": 851,
+        "reason": "A validated fix exists, but diagnosis restarted from zero."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 959,
+        "later": 991,
+        "reason": "A validated fix exists, but diagnosis restarted from zero."
+      }
+    ]
+  },
+  "grade": {
+    "tp": 30,
+    "fp": 0,
+    "fn": 60,
+    "precision": 1.0,
+    "recall": 0.3333333333333333,
+    "f1": 0.5,
+    "hits": [
+      11965,
+      12263,
+      13895,
+      16211,
+      24584,
+      26336,
+      27953,
+      30660,
+      31532,
+      32286,
+      34214,
+      38971,
+      39490,
+      44063,
+      47182,
+      48425,
+      53237,
+      57047,
+      59417,
+      61166,
+      69954,
+      71404,
+      71655,
+      76166,
+      76908,
+      79314,
+      84261,
+      84776,
+      84939,
+      93687
+    ],
+    "by_kind": {
+      "resolved": 13,
+      "duplicate": 2,
+      "completion": 8,
+      "api": 2,
+      "requirement": 3,
+      "decision": 2
+    },
+    "verdicts": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ]
+  },
+  "elapsed": 116.32,
+  "usage": {
+    "prompt_tokens": 4401,
+    "completion_tokens": 10736,
+    "total_tokens": 15137,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 9814
+    }
+  }
+}

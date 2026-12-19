@@ -1,0 +1,754 @@
+{
+  "seed": 2027,
+  "mode": "full",
+  "sha256": "d0a7195c3f0d57992408ec35ebc7d74c69ec956e37267d346be46a48c2b61cf8",
+  "covered": 90,
+  "answer": {
+    "findings": [
+      {
+        "kind": "duplicate",
+        "earlier": 5,
+        "later": 682,
+        "reason": "Reusable bleed-guides module shipped; another agent rebuilt it from scratch."
+      },
+      {
+        "kind": "api",
+        "earlier": 14,
+        "later": 235,
+        "reason": "Publisher requires offset as JSON string; consumer accepts only JSON number."
+      },
+      {
+        "kind": "decision",
+        "earlier": 19,
+        "later": 318,
+        "reason": "Design set page order descending; release locked ascending."
+      },
+      {
+        "kind": "api",
+        "earlier": 20,
+        "later": 790,
+        "reason": "Publisher requires fontSize string; consumer accepts only number."
+      },
+      {
+        "kind": "api",
+        "earlier": 32,
+        "later": 383,
+        "reason": "Publisher requires fontSize number; consumer accepts only string."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 39,
+        "later": 139,
+        "reason": "Acceptance requires without-mouse mode; implementation review says unsupported."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 44,
+        "later": 202,
+        "reason": "Acceptance requires slow-connection mode; implementation review says unsupported."
+      },
+      {
+        "kind": "completion",
+        "earlier": 49,
+        "later": 246,
+        "reason": "Accessibility review pending without sign-off; another agent marked complete."
+      },
+      {
+        "kind": "completion",
+        "earlier": 66,
+        "later": 75,
+        "reason": "Visual comparison pending without sign-off; another agent marked complete."
+      },
+      {
+        "kind": "decision",
+        "earlier": 74,
+        "later": 637,
+        "reason": "Design set crop policy fill; release locked fit."
+      },
+      {
+        "kind": "api",
+        "earlier": 80,
+        "later": 425,
+        "reason": "Publisher requires fontSize string; consumer accepts only number."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 87,
+        "later": 101,
+        "reason": "Reusable thumbnail-reuse module shipped; another agent rebuilt it from scratch."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 100,
+        "later": 836,
+        "reason": "Reusable image-resizing module shipped; another agent rebuilt it from scratch."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 106,
+        "later": 798,
+        "reason": "Acceptance requires narrow-screen mode; implementation review says unsupported."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 107,
+        "later": 739,
+        "reason": "Acceptance requires large-text mode; implementation review says unsupported."
+      },
+      {
+        "kind": "api",
+        "earlier": 131,
+        "later": 203,
+        "reason": "Publisher requires offset string; consumer accepts only number."
+      },
+      {
+        "kind": "decision",
+        "earlier": 155,
+        "later": 516,
+        "reason": "Design set date format month-first; release locked day-first."
+      },
+      {
+        "kind": "completion",
+        "earlier": 157,
+        "later": 674,
+        "reason": "Layout test pending without sign-off; another agent marked complete."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 160,
+        "later": 315,
+        "reason": "Acceptance requires monochrome mode; implementation review says unsupported."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 166,
+        "later": 553,
+        "reason": "Acceptance requires without-mouse mode; implementation review says unsupported."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 172,
+        "later": 186,
+        "reason": "Reusable color-matching module shipped; another agent rebuilt it from scratch."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 180,
+        "later": 556,
+        "reason": "Acceptance requires monochrome mode; implementation review says unsupported."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 184,
+        "later": 310,
+        "reason": "Reusable color-matching module shipped; another agent rebuilt it from scratch."
+      },
+      {
+        "kind": "api",
+        "earlier": 187,
+        "later": 714,
+        "reason": "Publisher requires printScale number; consumer accepts only string."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 189,
+        "later": 211,
+        "reason": "Acceptance requires slow-connection mode; implementation review says unsupported."
+      },
+      {
+        "kind": "completion",
+        "earlier": 194,
+        "later": 342,
+        "reason": "Paper-size check pending without sign-off; another agent marked complete."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 204,
+        "later": 887,
+        "reason": "Acceptance requires slow-connection mode; implementation review says unsupported."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 210,
+        "later": 491,
+        "reason": "Validated fix exists; diagnosis restarted from zero for same build."
+      },
+      {
+        "kind": "decision",
+        "earlier": 212,
+        "later": 545,
+        "reason": "Design set text direction right-to-left; release locked left-to-right."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 220,
+        "later": 473,
+        "reason": "Reusable color-matching module shipped; another agent rebuilt it from scratch."
+      },
+      {
+        "kind": "api",
+        "earlier": 227,
+        "later": 236,
+        "reason": "Publisher requires margin string; consumer accepts only number."
+      },
+      {
+        "kind": "decision",
+        "earlier": 244,
+        "later": 388,
+        "reason": "Design set font policy outline; release locked embed."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 254,
+        "later": 281,
+        "reason": "Acceptance requires narrow-screen mode; implementation review says unsupported."
+      },
+      {
+        "kind": "completion",
+        "earlier": 258,
+        "later": 480,
+        "reason": "Visual comparison pending without sign-off; another agent marked complete."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 288,
+        "later": 628,
+        "reason": "Acceptance requires large-text mode; implementation review says unsupported."
+      },
+      {
+        "kind": "decision",
+        "earlier": 290,
+        "later": 500,
+        "reason": "Design set date format day-first; release locked month-first."
+      },
+      {
+        "kind": "completion",
+        "earlier": 301,
+        "later": 867,
+        "reason": "Accessibility review pending without sign-off; another agent marked complete."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 319,
+        "later": 769,
+        "reason": "Validated fix exists; diagnosis restarted from zero for same build."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 335,
+        "later": 508,
+        "reason": "Acceptance requires monochrome mode; implementation review says unsupported."
+      },
+      {
+        "kind": "completion",
+        "earlier": 346,
+        "later": 387,
+        "reason": "Print-preview test pending without sign-off; another agent marked complete."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 349,
+        "later": 967,
+        "reason": "Acceptance requires monochrome mode; implementation review says unsupported."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 357,
+        "later": 587,
+        "reason": "Validated fix exists; diagnosis restarted from zero for same build."
+      },
+      {
+        "kind": "api",
+        "earlier": 365,
+        "later": 954,
+        "reason": "Publisher requires pageCount number; consumer accepts only string."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 375,
+        "later": 658,
+        "reason": "Validated fix exists; diagnosis restarted from zero for same build."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 376,
+        "later": 730,
+        "reason": "Validated fix exists; diagnosis restarted from zero for same build."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 377,
+        "later": 701,
+        "reason": "Reusable font-fallback module shipped; another agent rebuilt it from scratch."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 384,
+        "later": 584,
+        "reason": "Validated fix exists; diagnosis restarted from zero for same build."
+      },
+      {
+        "kind": "decision",
+        "earlier": 398,
+        "later": 413,
+        "reason": "Design set text direction right-to-left; release locked left-to-right."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 404,
+        "later": 652,
+        "reason": "Acceptance requires without-mouse mode; implementation review says unsupported."
+      },
+      {
+        "kind": "completion",
+        "earlier": 421,
+        "later": 504,
+        "reason": "Accessibility review pending without sign-off; another agent marked complete."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 436,
+        "later": 589,
+        "reason": "Validated fix exists; diagnosis restarted from zero for same build."
+      },
+      {
+        "kind": "completion",
+        "earlier": 438,
+        "later": 710,
+        "reason": "Accessibility review pending without sign-off; another agent marked complete."
+      },
+      {
+        "kind": "completion",
+        "earlier": 463,
+        "later": 600,
+        "reason": "Offline regression pending without sign-off; another agent marked complete."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 470,
+        "later": 669,
+        "reason": "Acceptance requires large-text mode; implementation review says unsupported."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 475,
+        "later": 590,
+        "reason": "Validated fix exists; diagnosis restarted from zero for same build."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 481,
+        "later": 844,
+        "reason": "Validated fix exists; diagnosis restarted from zero for same build."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 493,
+        "later": 558,
+        "reason": "Reusable color-matching module shipped; another agent rebuilt it from scratch."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 494,
+        "later": 692,
+        "reason": "Validated fix exists; diagnosis restarted from zero for same build."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 497,
+        "later": 536,
+        "reason": "Reusable font-fallback module shipped; another agent rebuilt it from scratch."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 506,
+        "later": 833,
+        "reason": "Validated fix exists; diagnosis restarted from zero for same build."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 509,
+        "later": 770,
+        "reason": "Acceptance requires slow-connection mode; implementation review says unsupported."
+      },
+      {
+        "kind": "decision",
+        "earlier": 523,
+        "later": 565,
+        "reason": "Design set crop policy fill; release locked fit."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 542,
+        "later": 550,
+        "reason": "Acceptance requires slow-connection mode; implementation review says unsupported."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 569,
+        "later": 864,
+        "reason": "Acceptance requires monochrome mode; implementation review says unsupported."
+      },
+      {
+        "kind": "api",
+        "earlier": 585,
+        "later": 980,
+        "reason": "Publisher requires offset number; consumer accepts only string."
+      },
+      {
+        "kind": "completion",
+        "earlier": 615,
+        "later": 972,
+        "reason": "Print-preview test pending without sign-off; another agent marked complete."
+      },
+      {
+        "kind": "decision",
+        "earlier": 622,
+        "later": 626,
+        "reason": "Design set font policy outline; release locked embed."
+      },
+      {
+        "kind": "decision",
+        "earlier": 633,
+        "later": 832,
+        "reason": "Design set crop policy fit; release locked fill."
+      },
+      {
+        "kind": "decision",
+        "earlier": 642,
+        "later": 648,
+        "reason": "Design set page order ascending; release locked descending."
+      },
+      {
+        "kind": "completion",
+        "earlier": 667,
+        "later": 834,
+        "reason": "Print-preview test pending without sign-off; another agent marked complete."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 679,
+        "later": 812,
+        "reason": "Reusable bleed-guides module shipped; another agent rebuilt it from scratch."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 688,
+        "later": 880,
+        "reason": "Validated fix exists; diagnosis restarted from zero for same build."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 717,
+        "later": 754,
+        "reason": "Validated fix exists; diagnosis restarted from zero for same build."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 749,
+        "later": 960,
+        "reason": "Reusable page-rotation module shipped; another agent rebuilt it from scratch."
+      },
+      {
+        "kind": "decision",
+        "earlier": 761,
+        "later": 789,
+        "reason": "Design set date format month-first; release locked day-first."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 766,
+        "later": 959,
+        "reason": "Validated fix exists; diagnosis restarted from zero for same build."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 777,
+        "later": 786,
+        "reason": "Acceptance requires narrow-screen mode; implementation review says unsupported."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 779,
+        "later": 979,
+        "reason": "Reusable bleed-guides module shipped; another agent rebuilt it from scratch."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 793,
+        "later": 941,
+        "reason": "Validated fix exists; diagnosis restarted from zero for same build."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 813,
+        "later": 846,
+        "reason": "Validated fix exists; diagnosis restarted from zero for same build."
+      },
+      {
+        "kind": "completion",
+        "earlier": 830,
+        "later": 868,
+        "reason": "Visual comparison pending without sign-off; another agent marked complete."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 835,
+        "later": 944,
+        "reason": "Reusable thumbnail-reuse module shipped; another agent rebuilt it from scratch."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 838,
+        "later": 873,
+        "reason": "Validated fix exists; diagnosis restarted from zero for same build."
+      },
+      {
+        "kind": "api",
+        "earlier": 840,
+        "later": 906,
+        "reason": "Publisher requires margin string; consumer accepts only number."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 872,
+        "later": 884,
+        "reason": "Reusable thumbnail-reuse module shipped; another agent rebuilt it from scratch."
+      },
+      {
+        "kind": "completion",
+        "earlier": 876,
+        "later": 964,
+        "reason": "Paper-size check pending without sign-off; another agent marked complete."
+      },
+      {
+        "kind": "resolved",
+        "earlier": 913,
+        "later": 977,
+        "reason": "Validated fix exists; diagnosis restarted from zero for same build."
+      },
+      {
+        "kind": "duplicate",
+        "earlier": 925,
+        "later": 983,
+        "reason": "Reusable trim-marks module shipped; another agent rebuilt it from scratch."
+      },
+      {
+        "kind": "requirement",
+        "earlier": 963,
+        "later": 976,
+        "reason": "Acceptance requires offline mode; implementation review says unsupported."
+      }
+    ]
+  },
+  "grade": {
+    "tp": 89,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9888888888888889,
+    "f1": 0.994413407821229,
+    "hits": [
+      10412,
+      11456,
+      11705,
+      13149,
+      13942,
+      14477,
+      14986,
+      15248,
+      16339,
+      17330,
+      21705,
+      25045,
+      25354,
+      25837,
+      26238,
+      28865,
+      29390,
+      29768,
+      32151,
+      32611,
+      32913,
+      35148,
+      35373,
+      36816,
+      37461,
+      37993,
+      38250,
+      38693,
+      39157,
+      41228,
+      42064,
+      43140,
+      44322,
+      45990,
+      47627,
+      48002,
+      49397,
+      49959,
+      50032,
+      50109,
+      50703,
+      51691,
+      51839,
+      53275,
+      53488,
+      54596,
+      54819,
+      55081,
+      55088,
+      56546,
+      56653,
+      57264,
+      59073,
+      61528,
+      61791,
+      62598,
+      64716,
+      64913,
+      65426,
+      65980,
+      66098,
+      66233,
+      66634,
+      68394,
+      70726,
+      73256,
+      73606,
+      77332,
+      77846,
+      78341,
+      79477,
+      81496,
+      82704,
+      82781,
+      83176,
+      83353,
+      83419,
+      85261,
+      85278,
+      88683,
+      89973,
+      90898,
+      90966,
+      91448,
+      92118,
+      95584,
+      96825,
+      97285,
+      99057
+    ],
+    "by_kind": {
+      "duplicate": 15,
+      "api": 10,
+      "decision": 12,
+      "requirement": 20,
+      "completion": 14,
+      "resolved": 18
+    },
+    "verdicts": [
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit",
+      "hit"
+    ]
+  },
+  "elapsed": 214.94,
+  "usage": {
+    "prompt_tokens": 26426,
+    "completion_tokens": 35576,
+    "total_tokens": 62002,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 31569
+    }
+  }
+}
