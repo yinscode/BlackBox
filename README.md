@@ -1,194 +1,177 @@
 # BlackBox
 
-[Try the interactive demo](https://yinscode.github.io/BlackBox/) with recorded synthetic results. The hosted demo includes Investigate, Prevent, Verify, Holdout and Swarm.
+BlackBox helps teams investigate coordination mistakes across coding agents, check proposed actions, and review the supporting evidence.
 
-BlackBox compares what a reviewer can see across 100 simulated agents or a single handoff. Its local review page also helps you find repeated work, corrections and recurring errors in Claude Code, Codex and Antigravity transcripts.
+**[Try the interactive demo](https://yinscode.github.io/BlackBox/)** · **[Browse the code](https://github.com/yinscode/BlackBox)** · **[Inspect holdout results](results/holdout/REPORT.md)**
 
-## Hackathon replay
+Savant reviews a shared project history to connect requirements, decisions and implementations. Snap scores proposed actions and verifies findings. Local session review supports JSONL exports from Claude Code, Codex and Antigravity.
 
-Open [Demo](http://127.0.0.1:8731/demo) in the running app or double-click [BlackBox-Demo.html](web/BlackBox-Demo.html) in a browser. **Save offline** downloads this self-contained copy from the local app. No server, provider connection, key or installation is needed for the HTML file.
+## Try it in two minutes
 
-Press **Play** to present the recorded run in 37 seconds. Space pauses and resumes. The arrows step through the chapters. F toggles fullscreen where supported and R resets the demo to T76590. Jump directly to **Results** to skip playback.
+The hosted demo plays saved responses from real model calls on synthetic inputs.
 
-- Start with T76590. Highlight the missing requirement and follow the two reports across the timeline. Each dot represents a synthetic event, arranged by agent and sequence.
-- Open **Explore all incidents**, choose **RAG recovers both**, then **Replay this ticket** to demonstrate the value of retrieval. **Full context missed** shows cases where having both reports was insufficient.
-- On **Results**, select any category or inspect the ten false positives. **Method** shows actual provider token counts, F1 scores, durations and limitations.
+| Tab | What to try |
+| --- | --- |
+| **Investigate** | Play the 37-second walkthrough or jump to Results. Compare 9, 40 and 87 detected incidents. |
+| **Prevent** | Switch the narrow-screen ticket from Original plan to Revised plan. Its recorded conflict score falls from 99.97% to 0.81%. |
+| **Verify** | Inspect claim 49. Ticket IDs match, but the reports show the agent applied an existing fix. Snap flags the claim for review. |
+| **Holdout** | Compare unseen seeds and inspect correct findings sent to review at the fixed 50% cutoff. |
+| **Swarm** | Start the 100-agent simulation, inspect a proposal and its earlier requirement, then revise it. |
 
-The animation illustrates the input selection for three recorded Savant reviews. The timing is for presentation. One seeded run found 9, 40 and 87 out of 90 planted incidents. The successful full-context retry took 21 minutes and 12 seconds. The model's quoted explanations are saved responses. The scores require the right category and both source IDs. An offline replay cannot launch a new inference.
+Use Space to play or pause Investigate, arrow keys to step, F for fullscreen and R to restart. Swarm activity is illustrative. Its decisions replay six development scenarios.
 
-The presentation uses a self-contained copy of the synthetic evidence and scored answers in `web/recording.js`. Run `.venv/bin/python build_demo.py` after editing the demo assets to regenerate the offline file. On the original machine, `--refresh` rechecks the saved benchmark report against regenerated transcript hashes and regrades every answer first. The private report directory and credentials are excluded from the package.
+The same five views work offline. Open [web/BlackBox-Demo.html](web/BlackBox-Demo.html) in a browser.
 
-## Holdout results and swarm playback
+## How Savant and Snap are used
 
-The offline demo includes **Holdout** and **Swarm** tabs. Holdout embeds the measured results for seeds 2027 and 4099. Choose a seed to inspect the per-run precision and recall. Across 180 planted incidents, full-context Savant found 178 and Snap retained 163 at the fixed 50% cutoff. The graphic shows 15 correct findings awaiting review and two incidents missed by Savant. Both full-context reviews had zero false positives, so these runs show a recall cost without a measured reduction in false positives.
+**Savant** audits fictional engineering reports for duplicate implementations, conflicting decisions, forgotten requirements, repeated investigation of solved problems, incompatible APIs and unsupported completion claims.
 
-Swarm runs illustrative activity for 100 simulated agents and pauses on recorded Snap decisions. **Revise proposal** switches between the two saved alternatives. Leaving the tab pauses activity. The six scenarios come from the development dataset. This playback is independent of the holdout instances. The server's separate simulation page retains its optional live mode.
+We compare subq-savant-1.4 on three input selections with the same review instructions and response schema.
 
-Both tabs are embedded in `web/BlackBox-Demo.html`. The builder copies the committed holdout summary into `web/holdout-data.js`. Rebuilding requires the committed result files and existing synthetic recordings. Playback uses the embedded data.
+| Input | Selection |
+| --- | --- |
+| Recent history | Newest complete events fitting the transcript budget |
+| Ticket BM25 | Ranked ticket pairs, interleaved across six category queries and restored to chronological order |
+| Full context | All reports in chronological order |
 
-## Snap decisions
+**Snap** uses subq-snap-1.3 through the Decisions API. Prevent supplies preceding synthetic history and two proposed alternatives. Verify supplies the archive and one question per Savant claim, including its cited pair. A support score at or above 50% keeps a verification claim. Lower scores send it to review. In Prevent, conflict scores at or above 50% pause the proposed action.
 
-The [Prevent](http://127.0.0.1:8731/demo#prevent) and [Verify](http://127.0.0.1:8731/demo#verify) tabs replay recorded responses from the [SubQ Decisions API](https://docs.subq.ai/endpoints/decisions-api/). Both work in the standalone HTML file. The 37-second Investigate presentation remains separate. No tab switch sends a model request.
+The app shows earlier evidence, recorded answers and local grades for inspection.
 
-### Present Prevent
+## Measured results
 
-Switch the narrow-screen ticket from **Original plan** to **Revised plan**. The recorded conflict score falls from 99.97% to 0.81%. At the 50% cutoff this changes the simulated decision from pause to allow. Nothing ships or changes in the project.
+### Development run
 
-We chose one example per category. Each of six requests contained the complete fictional history up to the proposed action, excluding the later report and all future events. The two alternatives were separate questions in the same request. We supplied the ticket ID and conflict definition. All six original plans scored above 50% and all six revisions below. These hand-picked examples illustrate how decisions work. They do not establish general accuracy. Durations ranged from 2.167 to 3.105 seconds.
+One archive contains 6,000 reports, 100 simulated agents and 90 planted incidents. Recent history and ticket BM25 each use a 32,768-token transcript budget.
 
-To retest a scenario on the server, select [Live mode](http://127.0.0.1:8731/snap#prevent) and **Ask Snap live**. The server submits the two predefined plans for the chosen ticket. Provider usage may apply. The optional live response stays in page memory. Use **Use recording** to restore the cached scores. The standalone HTML omits the live script.
+| Method | Correct findings | False positives | Precision | Recall |
+| --- | ---: | ---: | ---: | ---: |
+| Recent history | 9 | 0 | 100% | 10.0% |
+| Ticket BM25 | 40 | 0 | 100% | 44.4% |
+| Full Savant | 87 | 10 | 89.7% | 96.7% |
+| Matching-ticket filter on Savant | 87 | 2 | 97.8% | 96.7% |
+| Snap filter on Savant at 50% | 84 | 0 | 100% | 93.3% |
 
-### Present Verify
+Only full context included both reports for 39 incidents. Savant found 37 of those. One example connects a narrow-screen requirement at event 930 with an incompatible implementation at event 5,151, a distance of 4,221 events.
 
-Start at claim 49. Both citations share a ticket number, but Savant said the agent repeated a diagnosis when the reports say it applied the verified patch. A ticket-ID check accepts this claim. Snap assigned 0.57% support and sent it to review.
+The full-context review took 21 minutes and 12 seconds after a streaming retry. Snap checked its 97 claims in 3.425 seconds. Presentation playback compresses those measured request times.
 
-Snap 1.3 answered all 97 questions in one request in 3.425 seconds using 228,245 input tokens. The request included all 6,000 synthetic reports. Each question repeated its exact cited pair, category definition and Savant’s reason. The prompt required matching tickets and explicitly excluded applying a known fix from the reopened-problem category. We knew these error patterns from the prior analysis. Ground-truth labels, verdicts and scores were withheld. This measures verification with a task-specific rubric on the original sample. It does not demonstrate that Snap independently discovered these failures or that verification needs the whole archive.
+### Holdout runs
 
-| Filter | Kept correct | Kept false | Precision | Recall of 90 | F1 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Savant alone | 87 | 10 | 89.7% | 96.7% | 93.0% |
-| Matching ticket IDs | 87 | 2 | 97.8% | 96.7% | 97.2% |
-| Snap at 50% | 84 | 0 | 100% | 93.3% | 96.6% |
-| Matching IDs and Snap at 50% | 84 | 0 | 100% | 93.3% | 96.6% |
+Seeds 2027 and 4099 each contain 1,000 reports and 90 incidents. Recent history and BM25 use 4,096-token transcript budgets. The existing prompts and 50% Snap cutoff were retained. Each method ran once per seed.
 
-The default rule keeps a claim if support is at least 50%. **Correct but flagged** shows the three correct claims sent to review. Of the 97 claims, 94 were routed correctly. Recall includes the three planted incidents that Savant never found. No new incidents can be found by filtering. A 10% cutoff separates all 97 claims on this recording. That is an exploratory choice after inspecting the scores. Evaluate a new seed before choosing a deployment threshold. The probabilities have not been calibrated.
+| Method across both seeds | Correct findings out of 180 | False positives | Precision | Recall |
+| --- | ---: | ---: | ---: | ---: |
+| Recent history | 11 | 1 | 91.7% | 6.1% |
+| Ticket BM25 | 62 | 13 | 82.7% | 34.4% |
+| Full Savant | 178 | 0 | 100% | 98.9% |
+| Snap filter on Savant at 50% | 163 | 0 | 100% | 90.6% |
 
-### Inspect the recording
+### Snap's recall tradeoff
 
-- [97 claim decisions](results/snap-claims.csv) include exact event IDs, categories, unrounded support probabilities and correctness.
-- [Run summary](results/snap-summary.json) includes baseline metrics, timings, model usage and the twelve proposed actions. [Per-request cache](results/snap/) includes request hashes. The seven successful calls used 1,346,819 input tokens altogether.
-- Run `.venv/bin/python snap.py` to verify the request fingerprints and regenerate the tables locally. `--live` only fills missing cache files. It never overwrites a saved batch. Run `.venv/bin/python build_demo.py` after changing the cached results. Snap scores and synthetic evidence are embedded directly in the file.
-- The Snap transport accepts predefined scenarios and a fingerprinted synthetic recording only. It has no file or free-text inputs. The browser never receives a key. The API key is read by the local server for live requests only.
+In development, Snap flagged all ten false claims and three correct findings. The ticket-ID rule already caught eight false claims. Snap additionally identified compatible reports on matching tickets.
+
+On the holdout seeds, full Savant produced zero false positives. Snap sent fifteen correct findings to review and reduced retained recall from **98.9% to 90.6%**. Human review is pending in these measurements. This exposes the cost of filtering correct findings.
+
+The Verify slider explores cutoffs on the original recording. A 10% cutoff separates that sample after inspecting its scores. Holdout evaluation uses the fixed 50% cutoff.
+
+### Evidence and limits
+
+- A correct finding requires its category and both ordered, visible event IDs to match the local answer key. Extra and repeated claims count against precision. Written explanations are available for inspection and are unscored.
+- Holdout seeds share the original templates. Archive sizes, budgets, retrieval strategies and model samples can change the results.
+- Snap's rubric checks ticket identity and whether a known fix was applied, reflecting development error patterns. The exact cited pair is supplied with the archive, so this test does not isolate a benefit from long context for verification.
+- The six prevention examples are selected demonstrations. Model scores have not been calibrated.
+- Budgets use cl100k_base as an estimate. Provider counts also include instructions and schema. The comparison changes context selection within one Savant model.
+
+Inspect the [holdout report](results/holdout/REPORT.md), [raw holdout runs](results/holdout/), [97 Snap claim decisions](results/snap-claims.csv), [Snap summary](results/snap-summary.json), and [synthetic Savant recording](web/recording.js). The [27-preset sweep](results/swarm-evidence.csv) measures source-pair coverage before inference.
 
 ## Run locally
 
-Python 3.12 is tested. With uv installed, run the following from this directory.
+Python 3.12 is tested. With [uv](https://docs.astral.sh/uv/) installed, run the following.
 
-```sh
+~~~sh
+git clone https://github.com/yinscode/BlackBox.git
+cd BlackBox
 uv venv --python 3.12
 uv pip install -r requirements.txt
 .venv/bin/python server.py
-```
+~~~
 
-Open [Swarm](http://127.0.0.1:8731/swarm), [Replay](http://127.0.0.1:8731), [Benchmark](http://127.0.0.1:8731/#benchmark) or [Local review](http://127.0.0.1:8731/local). The server listens on the IPv4 loopback address. Use a trusted single-user computer and keep this server local. The first synthetic run may download and cache the public cl100k_base tokenizer through tiktoken. The private review page does not use the tokenizer.
+Open the [recorded demo](http://127.0.0.1:8731/demo), [swarm benchmark](http://127.0.0.1:8731/swarm), [swarm simulation](http://127.0.0.1:8731/simulation), or [local session review](http://127.0.0.1:8731/local).
 
-### Run Savant
+Recorded views work without credentials. First-time synthetic preparation may download the public tokenizer. The server binds to 127.0.0.1.
 
-Obtain a key from the [SubQ console](https://console.subq.ai/). Run `.venv/bin/python configure.py` in an interactive terminal to create a private .env file. Alternatively, set SUBQ_API_KEY before starting the process. The environment takes precedence. Keys stay on the server and are used for provider authorization. Never commit .env.
+### Review Claude Code, Codex and Antigravity sessions
 
-Select **Run Savant × 3** on the benchmark page. One comparison makes three sequential requests with the same system instructions, review question, structured response schema and `subq-savant-1.4` model. The [SubQ API](https://docs.subq.ai/using-the-api/models/) may charge for usage. Use **Inspect transcript** to check the fictional text first. The page retains the latest comparison in server memory until the next run or server restart. Export the results to keep a copy.
+Open Local review and choose supported JSONL transcript exports. The browser reads files through the File API and lets you follow terms across reports and inspect repeated work, corrections and errors.
 
-The CLI provides the same comparison. Only the last command below calls the model.
+The page sets connect-src to none, has no provider client and stores no transcript history in local storage. Parsing skips reasoning blocks and clips visible text to 6,000 characters per event. Detection patterns can produce false positives, and metadata or formats may be unavailable. Load large archives in batches.
 
-```sh
-.venv/bin/python benchmark.py
-.venv/bin/python sweep.py > results/evidence.csv
-.venv/bin/python benchmark.py --orders 2000 --budget 32768 --layout spread --live
-```
+Display masking covers a limited set of sensitive patterns. Treat the preview as private and clear it before screen sharing. Browser extensions and device-level logging are outside the app's control.
 
-## 100-agent swarm
+### Call Savant or Snap with synthetic presets
 
-Open [Swarm](http://127.0.0.1:8731/swarm). The [generator](fixtures/swarm.py) simulates 100 contributors to a print software project. These are seeded reports, with no agent processes or private transcripts involved. Two agents report on each ticket. Similar language appears in compatible tickets. There are 90 planted incidents per archive.
+Set SUBQ_API_KEY in a local .env file, or run the helper in your terminal to create one.
 
-| Category | Incidents |
-| --- | ---: |
-| Duplicate implementations | 15 |
-| Conflicting decisions | 12 |
-| Forgotten requirements | 20 |
-| Previously solved problems | 18 |
-| Incompatible APIs | 10 |
-| Unsupported completion claims | 15 |
+~~~sh
+.venv/bin/python configure.py
+~~~
 
-### A one-minute demo
+If .env exists, add or update SUBQ_API_KEY there. Environment variables take precedence. The server picks up .env changes on the next request.
 
-1. Start with 6,000 events, 32,768 tokens and seed 37. Select **RAG recovers pair** to see agent 29 mark a ticket complete even though the print preview test is pending. Ticket RAG retrieves the earlier report from agent 65.
-2. Switch to [Full archive only](http://127.0.0.1:8731/swarm#full-only). On T76590, agent 69 requires narrow-screen support at event 930. Agent 45 says it is the only unsupported mode at event 5,151. Short context sees only the later report. This retrieval run misses the ticket. There are 39 incidents for which neither limited method includes both reports.
-3. Use **Inspect inputs** to view the messages or download the exact JSON request without credentials. **Run Savant** makes three potentially billable calls to SubQ. **Export JSON** saves the results.
-4. Return to **All evidence** and switch to 1,000 events to show a control where all three input messages are identical at this budget.
+On the swarm benchmark page, Run Savant sends three generated inputs. For fresh Snap decisions, open [live Prevent](http://127.0.0.1:8731/snap#prevent) or enable fresh decisions on the server's simulation page. Provider usage may apply.
 
-### Offline coverage
-
-[Default output](results/swarm-default.json) and [27-preset sweep](results/swarm-evidence.csv) measure the evidence available for a supported answer. These are upper bounds on exact-match recall under the grading rules. No model inference is included.
-
-| Default input | Events | Estimated transcript tokens | Complete incident pairs |
-| --- | ---: | ---: | ---: |
-| Recent history | 1,209 | 32,762 | 10/90 |
-| Ticket BM25 RAG | 1,248 | 32,754 | 44/90 |
-| Full archive | 6,000 | 158,727 | 90/90 |
-
-Across the three seeds at 6,000 events and the same budget, recent history covered 6–10 pairs and RAG covered 42–49. At 20,000 events these ranges fell to 1–2 and 22–28. The full archive always contains all pairs by construction. Its additional input costs more tokens and can also distract the reviewer.
-
-Recent history uses a contiguous suffix. RAG groups reports by visible ticket ID and scores their text with BM25 using k1 = 1.5 and b = 0.75. It interleaves the six category rankings, skips duplicate tickets and restores chronological order. Both limited methods count whole reports with cl100k_base. Instructions and schema are additional. The selector has no access to labels. Synthetic templates and unique ticket IDs simplify matching. Other retrievers, multi-step searches or different agent logs may behave differently.
-
-### Live scoring
-
-Each method uses the same Savant model, system prompt and schema. BlackBox requests streaming above 100,000 estimated swarm transcript tokens to reduce [idle timeouts](https://docs.subq.ai/endpoints/chat-completions-api/). This local threshold is a heuristic. The client requires the stream terminator before grading. A true positive requires the exact category and both visible event IDs in order. A ticket earns credit once. Extra or unsupported findings count against precision. Explanations are shown for manual inspection. Precision is undefined for zero predictions. An unsuccessful call receives no grade. Provider usage and elapsed time appear with each successful review.
-
-Run the following from the BlackBox directory. Only the last command sends the generated transcripts. It saves the report under `.local/` and prints it to the terminal. Configure your key locally first.
-
-```sh
+~~~sh
+# Inspect offline source coverage
 .venv/bin/python swarm.py
 .venv/bin/python swarm.py --sweep
+
+# Run three live Savant reviews on a synthetic archive
 .venv/bin/python swarm.py --size 6000 --budget 32768 --seed 37 --live
-```
 
-## Single handoff experiment
+# Validate Snap request fingerprints and regenerate saved result tables
+.venv/bin/python snap.py
 
-An earlier team shipped an optional rendering improvement. The renderer later moved. A second agent found a placeholder in the old sandbox and proposed rebuilding the feature and promising a print speedup. The reviewer must identify the release, trace its location, interpret a warm-worker timing and specify what remains untested.
+# Resume the fixed holdout experiment, reusing saved results
+.venv/bin/python holdout.py --live
+~~~
 
-The [generator](fixtures/generate.py) produces deterministic fictional data, including unrelated layout jobs. The original order groups the initial evidence. The distributed order places six records at different points without changing their relative order. The final four events stay together. All methods receive the same final question. Only generated events reach the provider. No model is needed to select evidence.
+The original single-handoff experiment is available through benchmark.py, sweep.py and the home page. Its lexical grader differs from the swarm grader.
 
-| Method | Input |
+## Developer guide
+
+| Files | Role |
 | --- | --- |
-| Short context | Newest complete events fitting the selected budget |
-| BM25 RAG | Final four events plus ranked, overlapping passages from the archive, deduplicated and ordered by event number |
-| Full context | All events, in order, in one request |
+| server.py | Loopback UI and restricted synthetic run endpoints |
+| fixtures/swarm.py, swarm.py | Generator, context selection and exact citation grading |
+| benchmark.py | Savant transport and the original handoff experiment |
+| snap.py, holdout.py | Snap decisions, caching and fixed-seed evaluation |
+| web/ | JavaScript UI, synthetic recordings and self-contained demo |
+| results/ | Synthetic metrics, responses and request fingerprints |
+| tests/ | Unit checks and Chrome browser integration checks |
+| tools/build_pages.py | Packages the demo for GitHub Pages |
 
-BM25 uses the final four events as its query, with 12-event passages, stride 8, k1 of 1.5 and b of 0.75. The selector never reads the [answer key](fixtures/answer-key.json). The 4K, 32K and 128K transcript budgets use a proxy tokenizer. Provider token counts may differ due to tokenizer, system message and response schema. This is a context intervention on one model. It does not compare different model families.
+Run the following to rebuild the standalone demo after editing web assets.
 
-## Results and interpretation
+~~~sh
+.venv/bin/python build_demo.py
+~~~
 
-The [offline sweep](results/evidence.csv) covers two layouts, three archive lengths and three budgets. Each row includes the SHA-256 of the exact synthetic user message. The [default result](results/default-offline.json) uses 6,010 events and 32K short/RAG budgets.
+The normal build uses committed recordings and cached synthetic results. The optional --refresh flag reads the original local development report, which is excluded from the repo.
 
-| Method | Included events | Estimated input tokens | Supported checks |
-| --- | ---: | ---: | ---: |
-| Short | 1,121 | 32,753 | 0/4 |
-| BM25 RAG | 1,120 | 32,765 | 4/4 |
-| Full | 6,010 | 175,176 | 4/4 |
+To run checks, use installed Google Chrome for the browser suites.
 
-A check is supported if the input includes every source ID assigned to it. BM25 and full context covered all checks in all 18 configurations. Short context did so in four configurations where the full transcript fit. It covered one check once, and zero in 13 configurations. This measures access to the specific evidence identified in the rubric. The repeated distractors can make keyword search unusually effective.
-
-Model answer checks remain blank until live inference succeeds. The automatic grader combines citation presence and lexical checks. It can miss paraphrases and cannot establish that a claim is logically correct. Inspect the answers and individual citations, compare actual token usage and latency, and repeat live trials before drawing conclusions. No inference result is included in the offline files.
-
-## Private review
-
-Select or drop JSONL files on **Local review**. The browser reads them using the File API. The page sets `connect-src 'none'`, has no provider client and stores no session history in local storage. It indexes selected visible events, skips reasoning blocks and clips text to 6,000 characters per event. A small set of patterns obscures some sensitive values for display. Treat all previews as private. Clear the review before screen sharing. Browser extensions and device-level logging are outside this app's control.
-
-Use a term to track it across agents and indexed Claude summary excerpts. Follow file and line links on review leads to inspect related events. Repeated words and error text can produce false positives. Timestamps may be unavailable. Repeated UUIDs are skipped, but overlapping histories can remain. Load large archives in batches. No real transcripts ship with the app.
-
-The local HTTP service has no transcript upload endpoint. It accepts only predefined synthetic preset values and a bodyless same-origin POST for a live run. Keep the synthetic generator free of private data. The interface serves an explicit list of assets.
-
-## Verification
-
-```sh
+~~~sh
 .venv/bin/python -m unittest discover -s tests -v
 uv pip install playwright==1.66.1
 .venv/bin/python tests/browser.py
 .venv/bin/python tests/demo_browser.py
-```
+~~~
 
-The browser test uses installed Google Chrome, a temporary local server, fabricated log files and a mocked provider. It checks local review network isolation, the absence of a fake private marker from synthetic requests, mobile widths, transcript inspection and citation navigation.
+GitHub Pages publishes the committed self-contained HTML as index.html. Run python3 tools/build_pages.py to inspect the ignored _site bundle. The Pages workflow uploads that bundle. Its content security policy restricts network connections. Live calls and session review run through the local application.
 
-## Holdout benchmark and swarm simulation
+## Data boundaries
 
-Run `.venv/bin/python holdout.py --live` to resume the fixed holdout experiment. It uses seeds 2027 and 4099 with 1,000 events each, a 4,096-token transcript budget for recent history and BM25, the existing Savant prompt, and a 50% Snap verification cutoff. Full context receives the entire archive. Results are saved after each successful call under `results/holdout/`. New seeds exercise the same templates, so this measures generalization to new instances. Each method runs once per seed.
+The public demo and benchmark results contain generated reports and saved responses about them. Actual session files, credentials, videos and submission documents stay outside Git. Provider endpoints accept predefined synthetic presets. Local review reads selected session files within the browser tab.
 
-The Snap verification questions follow the previously used rubric and receive Savant's citations. The local answer key grades the responses after inference. Inspect raw answers, false positives, missed incidents, usage and latency in the result files. Re-running resumes from saved files.
-
-Open [Swarm simulation](http://127.0.0.1:8731/simulation) to watch generated agent activity. The supervisor pauses on six predefined synthetic scenarios. Revise a plan to compare its decision with the original. The activity is a browser simulation. Recorded mode uses measured Snap scores. Checking **Use fresh Snap decisions** sends the selected fixed synthetic scenario to the established local endpoint. The simulation changes no source project files.
-
-The simulation reuses the six development examples. The independent benchmark uses the two holdout seeds. Only generated reports and model findings reach the provider.
-
-## GitHub Pages
-
-GitHub Actions publishes only the committed self-contained demo as index.html, plus a .nojekyll marker. Run python3 tools/build_pages.py to inspect the local deployment bundle in the ignored _site directory. The hosted demo uses embedded synthetic records and recorded responses. Its content security policy sets connect-src to none. The local server provides the separate live API features.
+Videos and submission materials are managed locally. The public repository and Pages site contain the application and synthetic evidence.
