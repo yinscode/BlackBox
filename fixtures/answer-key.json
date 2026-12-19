@@ -1,0 +1,9 @@
+{
+  "label": "Fictional evaluation. Keep separate from the input.",
+  "rubric": [
+    {"events":[2,3],"point":"Distinguish the sandbox placeholder from an existing optional tile reuse feature in R17."},
+    {"events":[3,6],"point":"Locate the former Studio renderer in Canvas and check reuse_tiles before rebuilding."},
+    {"events":[4],"point":"Report 50 s to 41 s, an 18% elapsed-time reduction on 60 catalog preview pages with a warm worker."},
+    {"events":[3,5],"point":"Qualify the default setting and decline to promise print or cold-worker performance without measurements."}
+  ]
+}

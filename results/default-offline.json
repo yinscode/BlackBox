@@ -1,0 +1,43 @@
+{
+  "model": "subq-savant-1.4",
+  "orders": 2000,
+  "budget": 32768,
+  "layout": "spread",
+  "live": false,
+  "timestamp": "2026-12-18T18:45:14Z",
+  "methods": {
+    "recent": {
+      "tokens": 32753,
+      "sha256": "809c474fc10d836c74a19032467b7bafb0faf882961b1f077befe1020cf5b3af",
+      "coverage": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "count": 1121
+    },
+    "rag": {
+      "tokens": 32765,
+      "sha256": "effd67a42831f651db4a957957ee2d36a5c5f8f8e74e7eb61933d85b4a4fbd86",
+      "coverage": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "count": 1120
+    },
+    "full": {
+      "tokens": 175176,
+      "sha256": "d015f27dca4e1e874622053ec502c274f1f09acb026f96dd20cff6fe55a035a9",
+      "coverage": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "count": 6010
+    }
+  }
+}
