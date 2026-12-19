@@ -168,3 +168,13 @@ uv pip install playwright==1.66.1
 ```
 
 The browser test uses installed Google Chrome, a temporary local server, fabricated log files and a mocked provider. It checks local review network isolation, the absence of a fake private marker from synthetic requests, mobile widths, transcript inspection and citation navigation.
+
+## Holdout benchmark and swarm simulation
+
+Run `.venv/bin/python holdout.py --live` to resume the fixed holdout experiment. It uses seeds 2027 and 4099 with 1,000 events each, a 4,096-token transcript budget for recent history and BM25, the existing Savant prompt, and a 50% Snap verification cutoff. Full context receives the entire archive. Results are saved after each successful call under `results/holdout/`. New seeds exercise the same templates, so this measures generalization to new instances. Each method runs once per seed.
+
+The Snap verification questions follow the previously used rubric and receive Savant's citations. The local answer key grades the responses after inference. Inspect raw answers, false positives, missed incidents, usage and latency in the result files. Re-running resumes from saved files.
+
+Open [Swarm simulation](http://127.0.0.1:8731/simulation) to watch generated agent activity. The supervisor pauses on six predefined synthetic scenarios. Revise a plan to compare its decision with the original. The activity is a browser simulation. Recorded mode uses measured Snap scores. Checking **Use fresh Snap decisions** sends the selected fixed synthetic scenario to the established local endpoint. The simulation changes no source project files.
+
+The simulation reuses the six development examples. The independent benchmark uses the two holdout seeds. Only generated reports and model findings reach the provider.

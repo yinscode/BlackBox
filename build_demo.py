@@ -100,7 +100,8 @@ def build(refresh=False):
         '<a id="openLive" href="/snap#prevent">Live mode ↗</a>',
     ):
         html = html.replace(tag, "")
-    html = html.replace('href="/"', 'href="#start"').replace(
+    html = html.replace('<a href="/simulation">Swarm ↗</a>',"")
+    html = html.replace('href="/"' , 'href="#start"').replace(
         'href="/BlackBox-Demo.html" download', "hidden"
     )
     html = html.replace(

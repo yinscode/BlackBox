@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BlackBox · Swarm simulation</title><link rel="stylesheet" href="/demo.css"><link rel="stylesheet" href="/simulation.css"></head><body>
+<header><div class="wrap mast"><a class="brand" href="/demo">BlackBox</a><span class="stamp">Synthetic swarm simulation</span><a href="/demo#verify">Recorded benchmark ↗</a></div></header>
+<main class="wrap"><div class="intro"><div><h1>Watch the swarm work.</h1><p>100 simulated agents file reports while Snap checks proposed actions.</p></div><button id="start" class="primary">Start swarm</button></div>
+<div class="toolbar"><label><input type="checkbox" id="live"> Use fresh Snap decisions</label><span id="status" role="status">Ready · Recorded decisions</span><button id="reset">Reset</button></div>
+<div class="layout"><section class="panel"><div class="cap"><h2>100 simulated agents</h2><span id="events">0 reports</span></div><div id="agents"></div><p class="note">Activity is simulated. Recorded mode replays measured Snap scores. Live mode submits only the selected synthetic scenario.</p></section>
+<section class="panel"><div class="cap"><h2>Supervisor</h2><span id="ticket"></span></div><div class="padded" id="review"><p>Start the swarm to inspect the next proposed action.</p></div></section></div>
+<section class="panel log"><div class="cap"><h2>Activity</h2><span id="count">0 decisions</span></div><ol id="feed"></ol></section>
+</main><script src="/snap-data.js"></script><script src="/simulation.js"></script></body></html>
