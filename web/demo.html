@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlackBox · Swarm review</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/demo.css">
+<link rel="stylesheet" href="/snap.css">
+</head>
+<body id="start">
+<header><div class="wrap mast">
+  <a href="/" class="brand" aria-label="BlackBox"><svg viewBox="0 0 36 36" width="30" fill="currentColor"><path d="M18 1 34 10 18 19 2 10Z"/><path d="m2 14 14 8v13L2 27z" opacity=".62"/><path d="m34 14-14 8v13l14-8z"/></svg>BlackBox</a>
+  <span class="stamp">Recorded run</span>
+  <nav class="modes" aria-label="Review tools">
+    <a href="#investigate" id="nav-investigate" aria-current="page">Investigate</a>
+    <a href="#prevent" id="nav-prevent">Prevent</a>
+    <a href="#verify" id="nav-verify">Verify</a>
+  </nav>
+  <div class="tools">
+    <button id="info">Method</button>
+    <a href="/BlackBox-Demo.html" download class="save">Save offline ↓</a>
+    <button aria-label="Toggle fullscreen" title="Fullscreen (F)" id="screen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5"/></svg></button>
+  </div>
+</div></header>
+<main class="wrap" id="investigateView">
+  <div class="intro">
+    <div aria-live="polite">
+      <div class="eyebrow" id="chapter"></div>
+      <h1 id="headline"></h1>
+      <p id="caption"></p>
+    </div>
+    <button id="explore">Explore all incidents <span>↗</span></button>
+  </div>
+  <div id="stage">
+    <section class="panel map">
+      <div class="cap"><h2>Swarm timeline</h2><span class="mono" id="count"></span></div>
+      <div class="canvasWrap"><canvas id="sky" role="img" aria-label="Time runs left to right across 6,000 events, with one row per simulated agent. The two marked reports are 4,221 events apart."></canvas></div>
+      <div class="key"><span><i></i>In context</span><span><i class="absent"></i>Excluded</span><span id="gap" class="gap">4,221 events apart</span></div>
+    </section>
+    <section class="panel evidence">
+      <div class="cap"><h2 id="caseTitle">Forgotten requirement</h2><span class="mono" id="ticket">T76590</span></div>
+      <div id="reports"></div>
+      <div id="outcome"></div>
+    </section>
+  </div>
+  <section id="summary" class="panel" hidden>
+    <div class="breakdown"><div class="cap"><h2>Correct findings by category</h2><span class="mono">Select a row</span></div><div id="categories"></div></div>
+    <aside><div id="exclusive"></div><div id="errors"></div></aside>
+  </section>
+  <div id="scores" aria-label="Jump to a review"></div>
+  <div class="transport">
+    <button id="play" class="primary"></button>
+    <button id="back" title="Previous (←)" aria-label="Previous chapter">←</button>
+    <div id="steps" aria-label="Chapters"></div>
+    <button id="next" title="Next (→)" aria-label="Next chapter">→</button>
+    <button id="restart" title="Start over (R)" aria-label="Start over">↺</button>
+  </div>
+  <footer><span>SubQ Savant 1.4 · Synthetic reports · No API calls</span><span>Space to play or pause &nbsp; / &nbsp; ← → to step</span></footer>
+</main>
+<main class="wrap snapView" id="preventView" hidden>
+  <div class="intro">
+    <div><div class="eyebrow" id="preventCaption">Snap 1.3 · Recorded decisions</div>
+    <h1>Catch a mistake before it ships.</h1>
+    <p>Change the proposed action. See how Snap responds to the same project history.</p></div>
+    <a id="openLive" href="/snap#prevent">Live mode ↗</a>
+  </div>
+  <div id="scenarios" aria-label="Ticket scenarios"></div>
+  <div class="preventGrid">
+    <section class="panel">
+      <div class="cap"><h2 id="scenarioTitle"></h2><span class="mono" id="scenarioID"></span></div>
+      <div class="padded">
+        <div id="sourceReport"></div>
+        <div class="interval"><span id="eventGap"></span></div>
+        <div id="actor" class="mono"></div>
+        <div id="alternatives" aria-label="Proposed action"></div>
+      </div>
+    </section>
+    <section class="panel risk">
+      <div class="cap"><h2>Snap decision</h2><span id="origin" class="mono"></span></div>
+      <div id="gate" aria-live="polite"></div>
+      <div id="liveControls" hidden>
+        <button id="askLive" class="primary">Ask Snap live</button>
+        <span id="liveStatus" role="status"></span>
+        <button id="useCache" hidden>Use recording</button>
+      </div>
+      <div id="requestStats" class="mono"></div>
+    </section>
+  </div>
+  <div class="snapNote"><span>Six synthetic tickets · Both alternatives scored against prior reports only · No actions executed</span><a href="#verify">Verify Savant’s findings →</a></div>
+</main>
+<main class="wrap snapView" id="verifyView" hidden>
+  <div class="intro"><div><div class="eyebrow" id="verifyCaption"></div><h1>Which findings hold up?</h1>
+    <p>Snap checked all 97 Savant claims against their citations. Move the cutoff to see what goes to review.</p></div>
+    <button id="resetCut">Reset to 50%</button>
+  </div>
+  <div class="verifyGrid">
+    <section class="panel">
+      <div class="cap"><h2>Minimum support to keep a finding</h2><output id="cutValue" for="threshold"></output></div>
+      <div class="vbody">
+        <input type="range" id="threshold" min="0" max="100" step="1" value="50" aria-label="Minimum Snap support percentage">
+        <div class="scale"><span>Keep more</span><span>Review more</span></div>
+        <div id="metricTable"></div>
+        <div id="tradeoff" role="status"></div>
+        <div class="claimNav"><h2>Inspect a finding</h2><select id="findFilter" aria-label="Filter the claims">
+          <option value="all">All 97 findings</option><option value="review">Sent to review</option><option value="wrong">Savant false positives</option><option value="lost">Correct but flagged</option><option value="ticket">Different tickets</option><option value="kept">Kept</option>
+        </select></div>
+        <div id="dots"></div><div class="claimLegend"><span>Correct, kept</span><span>False, flagged</span><span>Decision error</span></div>
+      </div>
+    </section>
+    <section class="panel finding">
+      <div class="cap"><h2 id="claimTitle">Finding</h2><div class="pager"><button id="earlierClaim" aria-label="Previous claim">←</button><span class="mono" id="claimNumber"></span><button id="laterClaim" aria-label="Next claim">→</button></div></div>
+      <div id="claimDetail" class="padded" aria-live="polite"></div>
+    </section>
+  </div>
+  <div class="snapNote"><span>Recall uses all 90 planted incidents. Snap can filter findings but cannot recover missing ones.</span><a href="#prevent">Try Prevent →</a></div>
+</main>
+<dialog id="drawer" aria-labelledby="drawerTitle">
+ <div class="cap"><h2 id="drawerTitle">Explore incidents</h2><button id="close" aria-label="Close">×</button></div>
+ <div id="about" hidden></div>
+ <div id="audit">
+  <div class="filters">
+    <select aria-label="Filter findings" id="filter">
+      <option value="all">All 90 incidents</option>
+      <option value="only">Full evidence only</option>
+      <option value="recovered">RAG recovers both</option>
+      <option value="miss">Full context missed</option>
+      <option value="false">False positives</option>
+    </select>
+    <select aria-label="Category" id="kind"><option value="all">All categories</option></select>
+    <div class="pager"><button id="prior" aria-label="Previous case">←</button><span id="number" class="mono"></span><button id="after" aria-label="Next case">→</button></div>
+  </div>
+  <div id="case" aria-live="polite"></div>
+    <button class="primary" id="follow">Replay this ticket →</button>
+ </div>
+</dialog>
+<script src="/recording.js"></script>
+<script src="/demo.js"></script>
+<script src="/snap-data.js"></script>
+<script src="/snap-ui.js"></script>
+</body>
+</html>
