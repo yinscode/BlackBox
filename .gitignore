@@ -7,3 +7,10 @@ node_modules/
 .local/
 
 .ruff_cache/
+
+# Local presentation and submission assets
+/media/
+/motion/
+/docs/demo-script.md
+/docs/submission.md
+/tools/record_demo.py
