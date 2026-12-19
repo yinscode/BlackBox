@@ -1,0 +1,69 @@
+{
+  "model": "subq-savant-1.4",
+  "agents": 100,
+  "size": 6000,
+  "budget": 32768,
+  "seed": 37,
+  "live": false,
+  "total": 90,
+  "targets": {
+    "duplicate": 15,
+    "decision": 12,
+    "requirement": 20,
+    "resolved": 18,
+    "api": 10,
+    "completion": 15
+  },
+  "names": {
+    "duplicate": "Duplicate implementations",
+    "decision": "Conflicting decisions",
+    "requirement": "Forgotten requirements",
+    "resolved": "Previously solved problems",
+    "api": "API incompatibilities",
+    "completion": "Unsupported completions"
+  },
+  "methods": {
+    "recent": {
+      "count": 1209,
+      "tokens": 32762,
+      "covered": 10,
+      "by_kind": {
+        "completion": 1,
+        "resolved": 2,
+        "api": 2,
+        "decision": 4,
+        "requirement": 1
+      },
+      "sha256": "f5d144df298fce0fdb0d46e9c32c5d4dc0390a9c85aa621ff25e20b782b1d590"
+    },
+    "rag": {
+      "count": 1248,
+      "tokens": 32754,
+      "covered": 44,
+      "by_kind": {
+        "resolved": 18,
+        "decision": 2,
+        "api": 3,
+        "completion": 15,
+        "duplicate": 3,
+        "requirement": 3
+      },
+      "sha256": "9ae97a16dc1f03cbf4efb6a3c15046d191b2aa242278ec7f008b3c0d0d94a403"
+    },
+    "full": {
+      "count": 6000,
+      "tokens": 158727,
+      "covered": 90,
+      "by_kind": {
+        "resolved": 18,
+        "requirement": 20,
+        "decision": 12,
+        "api": 10,
+        "completion": 15,
+        "duplicate": 15
+      },
+      "sha256": "2e15aa9fb978b8b4f8da64289619b37956709df361ae42c1c8a2bde4fc09c215"
+    }
+  },
+  "full_only": 39
+}
