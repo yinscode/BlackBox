@@ -31,7 +31,7 @@ const prob = (p) =>
 const sec = (rec) => rec.elapsed.toFixed(3) + " s";
 const activate = (el, active) =>
   el.setAttribute("aria-pressed", String(active));
-const modeButtons = ["investigate", "prevent", "verify"];
+const modeButtons = ["investigate", "prevent", "verify", "holdout", "simulation"];
 function switchTab() {
   const key = location.hash.slice(1),
     tab = modeButtons.includes(key) ? key : "investigate";
@@ -65,7 +65,12 @@ function snapMethod() {
 }
 const originalInfo = $("info").onclick;
 $("info").onclick = () => {
-  $("investigateView").hidden ? snapMethod() : originalInfo();
+  if (!$("holdoutView").hidden || !$("simulationView").hidden) {
+    $("about").innerHTML = !$("holdoutView").hidden
+      ? document.querySelector(".holdoutNotes").innerHTML
+      : "<p>100 browser-simulated agents produce illustrative activity. At each pause, the supervisor replays a measured Snap response for one of six development scenarios. Changing the proposal reveals its recorded score. The holdout benchmark uses different synthetic seeds.</p>";
+    openPanel(true);
+  } else $("investigateView").hidden ? snapMethod() : originalInfo();
 };
 
 function showRisk() {

@@ -15,6 +15,8 @@ snap_lock = threading.Lock()
 state = {"status": "idle"}
 swarm_state = {"status": "idle"}
 assets = {
+    "/holdout-data.js":"holdout-data.js",
+    "/holdout-ui.js":"holdout-ui.js",
     "/simulation": "simulation.html",
     "/simulation.js": "simulation.js",
     "/simulation.css": "simulation.css",

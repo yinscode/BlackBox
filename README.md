@@ -16,6 +16,14 @@ The animation illustrates the input selection for three recorded Savant reviews.
 
 The presentation uses a self-contained copy of the synthetic evidence and scored answers in `web/recording.js`. Run `.venv/bin/python build_demo.py` after editing the demo assets to regenerate the offline file. On the original machine, `--refresh` rechecks the saved benchmark report against regenerated transcript hashes and regrades every answer first. The private report directory and credentials are excluded from the package.
 
+## Holdout results and swarm playback
+
+The offline demo includes **Holdout** and **Swarm** tabs. Holdout embeds the measured results for seeds 2027 and 4099. Choose a seed to inspect the per-run precision and recall. Across 180 planted incidents, full-context Savant found 178 and Snap retained 163 at the fixed 50% cutoff. The graphic shows 15 correct findings awaiting review and two incidents missed by Savant. Both full-context reviews had zero false positives, so these runs show a recall cost without a measured reduction in false positives.
+
+Swarm runs illustrative activity for 100 simulated agents and pauses on recorded Snap decisions. **Revise proposal** switches between the two saved alternatives. Leaving the tab pauses activity. The six scenarios come from the development dataset. This playback is independent of the holdout instances. The server's separate simulation page retains its optional live mode.
+
+Both tabs are embedded in `web/BlackBox-Demo.html`. The builder copies the committed holdout summary into `web/holdout-data.js`. Rebuilding requires the committed result files and existing synthetic recordings. Playback uses the embedded data.
+
 ## Snap decisions
 
 The [Prevent](http://127.0.0.1:8731/demo#prevent) and [Verify](http://127.0.0.1:8731/demo#verify) tabs replay recorded responses from the [SubQ Decisions API](https://docs.subq.ai/endpoints/decisions-api/). Both work in the standalone HTML file. The 37-second Investigate presentation remains separate. No tab switch sends a model request.

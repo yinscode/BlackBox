@@ -1648,7 +1648,104 @@ dialog .cap {
     font-size: 9px;
   }
 }
+#holdoutTable .metricRow{grid-template-columns:1.7fr .7fr .7fr 1fr 1fr}
+#recallTradeoff{margin:24px 0 16px}#recallTradeoff h2{color:var(--peach);font-size:24px;margin-bottom:5px}
+.retention{display:flex;gap:3px;height:38px;overflow:hidden;border-radius:7px;font:13px var(--mono)}
+.retention span{display:grid;place-items:center;color:#172019;min-width:12px}
+.retained{background:#afd87a}.flagged{background:#ffb487}.missing{background:#829398}
+.holdoutNotes{margin:18px 0}.holdoutNotes p{margin-top:12px}
+#holdoutTiming{font:12px var(--mono);margin-top:18px}
+@media(min-width:931px){.modes a{padding:6px 9px}.mast{gap:10px}.stamp{padding-left:10px}}
+@media(max-width:550px){.modes a{padding:6px 4px;font-size:11px}#holdoutTable .metricRow{font-size:10px}}
+
+#holdoutView .claimLegend span:nth-child(2){--dot:#ffb487}
+#holdoutView .claimLegend span:last-child{--dot:#829398}
+
+.simToolbar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  color: #sim-b8c2c5;
+}
+#sim-status {
+  flex: 1;
+}
+.simLayout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+#sim-agents {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 7px;
+  padding: 22px;
+}
+#sim-agents span {
+  padding: 7px 2px;
+  text-align: center;
+  font: 12px monospace;
+  background: #273133;
+  border-radius: 5px;
+  color: #sim-a6b3b8;
+}
+#sim-agents .active {
+  background: #sim-c3f475;
+  color: #172000;
+}
+.simNote {
+  padding: 0 22px 18px;
+  font-size: 13px;
+}
+.simPadded {
+  padding: 22px;
+}
+#sim-review h3 {
+  margin: 14px 0 8px;
+}
+#sim-review p {
+  margin: 10px 0;
+}
+#sim-review button {
+  margin: 12px 9px 0 0;
+}
+.simScore {
+  font-size: 35px;
+  color: #sim-ffb487;
+  font-weight: 700;
+  margin: 15px 0;
+}
+.simLog {
+  margin: 20px 0;
+}
+#sim-feed {
+  max-height: 200px;
+  overflow: auto;
+  padding: 8px 25px 8px 46px;
+  color: #sim-aebbc1;
+}
+#sim-feed li {
+  padding: 7px;
+}
+@media (max-width: 760px) {
+  .simLayout {
+    grid-template-columns: 1fr;
+  }
+  .mast {
+    gap: 12px;
+    flex-wrap: wrap;
+    height: auto;
+    padding: 15px 0;
+  }
+  #sim-agents {
+    gap: 4px;
+    padding: 14px;
+  }
+}
 </style>
+
 
 </head>
 <body id="start">
@@ -1659,9 +1756,9 @@ dialog .cap {
     <a href="#investigate" id="nav-investigate" aria-current="page">Investigate</a>
     <a href="#prevent" id="nav-prevent">Prevent</a>
     <a href="#verify" id="nav-verify">Verify</a>
-  </nav>
+  <a href="#holdout" id="nav-holdout">Holdout</a><a href="#simulation" id="nav-simulation">Swarm</a></nav>
   <div class="tools">
-    
+
     <button id="info">Method</button>
     <a hidden class="save">Save offline ↓</a>
     <button aria-label="Toggle fullscreen" title="Fullscreen (F)" id="screen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5"/></svg></button>
@@ -1758,6 +1855,23 @@ dialog .cap {
     </section>
   </div>
   <div class="snapNote"><span>Recall uses all 90 planted incidents. Snap can filter findings but cannot recover missing ones.</span><a href="#prevent">Try Prevent →</a></div>
+</main>
+<main class="wrap" id="simulationView" hidden><div class="intro"><div><h1>Watch the swarm work.</h1><p>100 simulated agents file reports while Snap checks proposed actions.</p></div><button id="sim-start" class="primary">Start swarm</button></div>
+<div class="simToolbar"><input type="checkbox" id="sim-live" hidden disabled><span id="sim-status" role="status">Ready · Recorded decisions</span><button id="sim-reset">Reset</button></div>
+<div class="simLayout"><section class="panel"><div class="cap"><h2>100 simulated agents</h2><span id="sim-events">0 reports</span></div><div id="sim-agents"></div><p class="simNote">Activity is simulated. Recorded Snap scores drive each decision. Select Revise proposal to compare plans.</p></section>
+<section class="panel"><div class="cap"><h2>Supervisor</h2><span id="sim-ticket"></span></div><div class="simPadded" id="sim-review"><p>Start the swarm to inspect the next proposed action.</p></div></section></div>
+<section class="panel simLog"><div class="cap"><h2>Activity</h2><span id="sim-count">0 decisions</span></div><ol id="sim-feed"></ol></section>
+</main>
+<main class="wrap snapView" id="holdoutView" hidden>
+<div class="intro"><div><div class="eyebrow">Independent synthetic seeds · Fixed 50% Snap cutoff</div><h1>Full context found 178 of 180.</h1><p>Snap retained 163 correct findings and sent 15 to review.</p></div><select id="holdoutSeed" aria-label="Benchmark seed"><option value="all">Both seeds</option><option>2027</option><option>4099</option></select></div>
+<div class="panel padded">
+<div id="holdoutTable"></div>
+<div id="recallTradeoff" aria-live="polite"></div>
+<div class="retention" id="retention"></div>
+<div class="claimLegend"><span>Retained by Snap</span><span>Correct, sent to review</span><span>Missed by Savant</span></div>
+<p id="holdoutTiming"></p>
+</div>
+<div class="panel padded holdoutNotes"><h2>How to read this experiment</h2><p>Each unseen seed contains 1,000 events and 90 planted incidents. Short context and ticket BM25 use 4,096 estimated transcript tokens. Full context receives the archive. Each method ran once per seed with the existing prompts. Snap uses a fixed 50% cutoff.</p><p>The full-context answers contained zero false positives on these seeds. Snap flagged correct findings and reduced recall. These runs measure retention of correct findings. The seeds share the development templates and differ from the 6,000-event demonstration.</p><p>Review counts represent pending decisions. Human review could restore correct findings. Select Verify to explore the original sample and its adjustable cutoff.</p></div>
 </main>
 <dialog id="drawer" aria-labelledby="drawerTitle">
  <div class="cap"><h2 id="drawerTitle">Explore incidents</h2><button id="close" aria-label="Close">×</button></div>
@@ -2341,7 +2455,7 @@ const prob = (p) =>
 const sec = (rec) => rec.elapsed.toFixed(3) + " s";
 const activate = (el, active) =>
   el.setAttribute("aria-pressed", String(active));
-const modeButtons = ["investigate", "prevent", "verify"];
+const modeButtons = ["investigate", "prevent", "verify", "holdout", "simulation"];
 function switchTab() {
   const key = location.hash.slice(1),
     tab = modeButtons.includes(key) ? key : "investigate";
@@ -2375,7 +2489,12 @@ function snapMethod() {
 }
 const originalInfo = $("info").onclick;
 $("info").onclick = () => {
-  $("investigateView").hidden ? snapMethod() : originalInfo();
+  if (!$("holdoutView").hidden || !$("simulationView").hidden) {
+    $("about").innerHTML = !$("holdoutView").hidden
+      ? document.querySelector(".holdoutNotes").innerHTML
+      : "<p>100 browser-simulated agents produce illustrative activity. At each pause, the supervisor replays a measured Snap response for one of six development scenarios. Changing the proposal reveals its recorded score. The holdout benchmark uses different synthetic seeds.</p>";
+    openPanel(true);
+  } else $("investigateView").hidden ? snapMethod() : originalInfo();
 };
 
 function showRisk() {
@@ -2573,6 +2692,345 @@ window.addEventListener("hashchange", () => {
 switchTab();
 showScenario();
 drawMetrics();
+
+const HOLDOUT = [
+  {
+    "seed": 2027,
+    "method": "recent",
+    "elapsed": 52.16,
+    "tp": 5,
+    "fp": 0,
+    "fn": 85,
+    "precision": 1.0,
+    "recall": 0.05555555555555555,
+    "f1": 0.10526315789473684
+  },
+  {
+    "seed": 2027,
+    "method": "rag",
+    "elapsed": 92.96,
+    "tp": 32,
+    "fp": 13,
+    "fn": 58,
+    "precision": 0.7111111111111111,
+    "recall": 0.35555555555555557,
+    "f1": 0.4740740740740741
+  },
+  {
+    "seed": 2027,
+    "method": "full",
+    "elapsed": 214.94,
+    "tp": 89,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9888888888888889,
+    "f1": 0.994413407821229
+  },
+  {
+    "seed": 2027,
+    "method": "snap",
+    "elapsed": 1.358,
+    "tp": 85,
+    "fp": 0,
+    "fn": 5,
+    "precision": 1.0,
+    "recall": 0.9444444444444444,
+    "f1": 0.9714285714285714
+  },
+  {
+    "seed": 4099,
+    "method": "recent",
+    "elapsed": 95.99,
+    "tp": 6,
+    "fp": 1,
+    "fn": 84,
+    "precision": 0.8571428571428571,
+    "recall": 0.06666666666666667,
+    "f1": 0.12371134020618557
+  },
+  {
+    "seed": 4099,
+    "method": "rag",
+    "elapsed": 116.32,
+    "tp": 30,
+    "fp": 0,
+    "fn": 60,
+    "precision": 1.0,
+    "recall": 0.3333333333333333,
+    "f1": 0.5
+  },
+  {
+    "seed": 4099,
+    "method": "full",
+    "elapsed": 197.34,
+    "tp": 89,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9888888888888889,
+    "f1": 0.994413407821229
+  },
+  {
+    "seed": 4099,
+    "method": "snap",
+    "elapsed": 1.419,
+    "tp": 78,
+    "fp": 0,
+    "fn": 12,
+    "precision": 1.0,
+    "recall": 0.8666666666666667,
+    "f1": 0.9285714285714286
+  }
+];
+
+"use strict";
+(() => {
+  const names = {
+    recent: "Short context",
+    rag: "Ticket RAG",
+    full: "Full Savant",
+    snap: "Savant + Snap",
+  };
+  function render() {
+    const seed = document.getElementById("holdoutSeed").value;
+    const data = HOLDOUT.filter(
+      (r) => seed === "all" || String(r.seed) === seed,
+    );
+    const totals = Object.keys(names).map((method) => {
+      const rows = data.filter((r) => r.method === method);
+      return {
+        method,
+        tp: rows.reduce((s, r) => s + r.tp, 0),
+        fp: rows.reduce((s, r) => s + r.fp, 0),
+        elapsed: rows.reduce((s, r) => s + r.elapsed, 0),
+        total: rows.length * 90,
+      };
+    });
+    document.getElementById("holdoutTable").innerHTML =
+      '<div class="metricRow mono"><span>Method</span><span>Correct</span><span>False</span><span>Precision</span><span>Recall</span></div>' +
+      totals
+        .map(
+          (r) =>
+            '<div class="metricRow"><span>' +
+            names[r.method] +
+            "</span><span>" +
+            r.tp +
+            "</span><span>" +
+            r.fp +
+            "</span><span>" +
+            pct(r.tp / (r.tp + r.fp)) +
+            "</span><span>" +
+            pct(r.tp / r.total) +
+            "</span></div>",
+        )
+        .join("");
+    const full = totals[2],
+      snap = totals[3],
+      lost = full.tp - snap.tp,
+      missing = full.total - full.tp;
+    document.getElementById("recallTradeoff").innerHTML =
+      "<h2>" +
+      lost +
+      " correct findings sent to review</h2><p>Recall falls from " +
+      pct(full.tp / full.total) +
+      " to " +
+      pct(snap.tp / snap.total) +
+      " at the fixed 50% cutoff. Full Savant made " +
+      full.fp +
+      " false claims.</p>";
+    document.getElementById("retention").innerHTML = [
+      [snap.tp, "retained"],
+      [lost, "flagged"],
+      [missing, "missing"],
+    ]
+      .map(
+        ([n, cls]) =>
+          '<span class="' +
+          cls +
+          '" style="flex:' +
+          n +
+          '" title="' +
+          n +
+          " " +
+          cls +
+          '">' +
+          n +
+          "</span>",
+      )
+      .join("");
+    document.getElementById("holdoutTiming").textContent =
+      "Measured Savant full reviews " +
+      full.elapsed.toFixed(2) +
+      " s combined · Snap verification " +
+      snap.elapsed.toFixed(3) +
+      " s additional.";
+  }
+  document.getElementById("holdoutSeed").onchange = render;
+  render();
+})();
+
+(() => {
+  "use strict";
+  const get = (id) =>
+    document.getElementById("sim-" + id) || document.getElementById(id);
+  const escapeText = (s) =>
+    String(s)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;");
+  let phase = 0,
+    reports = 0,
+    decisions = 0,
+    interval = null,
+    busy = false,
+    revision = false,
+    epoch = 0;
+  for (let i = 1; i <= 100; i++) {
+    const cell = document.createElement("span");
+    cell.textContent = "A" + String(i).padStart(3, "0");
+    get("agents").append(cell);
+  }
+  function log(message) {
+    const li = document.createElement("li");
+    li.textContent = message;
+    get("feed").prepend(li);
+  }
+  function tick() {
+    reports += 17;
+    get("events").textContent = reports.toLocaleString() + " reports";
+    [...get("agents").children].forEach((c, i) =>
+      c.classList.toggle("active", (i + reports) % 11 < 3),
+    );
+    if (reports % 85 === 0) {
+      clearInterval(interval);
+      interval = null;
+      review(false);
+    }
+  }
+  async function review(revised) {
+    const ownEpoch = epoch;
+    const scenario = SNAP.scenarios[phase % SNAP.scenarios.length];
+    busy = true;
+    revision = revised;
+    get("start").disabled = true;
+    get("live").disabled = true;
+    get("ticket").textContent = "T" + scenario.ticket;
+    get("review").innerHTML = "<p>Snap is evaluating the proposal…</p>";
+    let response = scenario.snap;
+    try {
+      if (get("live").checked) {
+        const res = await fetch("/api/snap/prevent?kind=" + scenario.kind, {
+          method: "POST",
+          headers: { "X-BlackBox": "synthetic" },
+        });
+        response = await res.json();
+        if (!res.ok) throw new Error(response.error || "Request failed");
+      }
+      if (epoch !== ownEpoch) return;
+      const risk = response.answers[revised ? "option_2" : "option_1"];
+      const pause = risk >= 0.5;
+      const earlier = RECORD.reports[scenario.before];
+      decisions++;
+      get("count").textContent = decisions + " decisions";
+      get("status").textContent = get("live").checked
+        ? "Live Snap response"
+        : "Recorded Snap response";
+      get("review").innerHTML =
+        '<div class="mono">Agent ' +
+        scenario.agent +
+        " · " +
+        (revised ? "Revised plan" : "Original plan") +
+        "</div><h3>" +
+        escapeText(scenario.title) +
+        "</h3><p>" +
+        escapeText(scenario.proposals[revised ? 1 : 0]) +
+        '</p><div class="simScore">' +
+        (100 * risk).toFixed(2) +
+        "% conflict risk</div><h2>" +
+        (pause ? "Paused for review" : "Allowed in simulation") +
+        "</h2><p>" +
+        response.elapsed.toFixed(3) +
+        ' s measured response time</p><button id="sim-revise">' +
+        (revised ? "Show original" : "Revise proposal") +
+        '</button><button id="sim-advance" class="primary">Continue swarm →</button>';
+      log(
+        "T" +
+          scenario.ticket +
+          " · " +
+          (revised ? "revised" : "original") +
+          " · " +
+          (pause ? "paused" : "allowed") +
+          " · " +
+          (get("live").checked ? "live" : "recorded"),
+      );
+      const evidence = document.createElement("p");
+      evidence.textContent =
+        "Earlier report #" + scenario.before + " · " + earlier.text;
+      get("review").insertBefore(evidence, get("revise"));
+      get("revise").onclick = () => review(!revision);
+      get("advance").onclick = () => {
+        phase++;
+        begin();
+      };
+    } catch (error) {
+      if (epoch !== ownEpoch) return;
+      get("review").replaceChildren();
+      const text = document.createElement("p");
+      text.textContent = error.message;
+      const retry = document.createElement("button");
+      retry.textContent = "Retry";
+      retry.onclick = () => review(revised);
+      get("review").append(text, retry);
+      get("status").textContent = "Request failed";
+    } finally {
+      if (epoch === ownEpoch) {
+        busy = false;
+        get("start").disabled = false;
+        get("live").disabled = false;
+      }
+    }
+  }
+  function begin() {
+    if (busy || interval) return;
+    get("start").textContent = "Pause swarm";
+    get("status").textContent = "Simulating activity";
+    interval = setInterval(tick, 160);
+  }
+  get("start").onclick = () => {
+    if (interval) {
+      clearInterval(interval);
+      interval = null;
+      get("start").textContent = "Resume swarm";
+    } else begin();
+  };
+  get("reset").onclick = () => {
+    epoch++;
+    clearInterval(interval);
+    interval = null;
+    phase = reports = decisions = 0;
+    busy = false;
+    get("start").disabled = false;
+    get("live").disabled = false;
+    get("start").textContent = "Start swarm";
+    get("feed").replaceChildren();
+    get("events").textContent = "0 reports";
+    get("count").textContent = "0 decisions";
+    get("ticket").textContent = "";
+    get("review").textContent =
+      "Start the swarm to inspect the next proposed action.";
+    get("status").textContent = "Ready";
+    [...get("agents").children].forEach((c) => c.classList.remove("active"));
+  };
+
+  window.addEventListener("hashchange", () => {
+    if (document.getElementById("simulationView")?.hidden) {
+      clearInterval(interval);
+      interval = null;
+      get("start").textContent = "Resume swarm";
+    }
+  });
+})();
 </script>
 
 

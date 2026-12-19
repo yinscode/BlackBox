@@ -7,6 +7,7 @@
 <link rel="icon" href="/icon.svg">
 <link rel="stylesheet" href="/demo.css">
 <link rel="stylesheet" href="/snap.css">
+<link rel="stylesheet" href="/simulation.css">
 </head>
 <body id="start">
 <header><div class="wrap mast">
@@ -16,9 +17,9 @@
     <a href="#investigate" id="nav-investigate" aria-current="page">Investigate</a>
     <a href="#prevent" id="nav-prevent">Prevent</a>
     <a href="#verify" id="nav-verify">Verify</a>
-  </nav>
+  <a href="#holdout" id="nav-holdout">Holdout</a><a href="#simulation" id="nav-simulation">Swarm</a></nav>
   <div class="tools">
-    <a href="/simulation">Swarm ↗</a>
+
     <button id="info">Method</button>
     <a href="/BlackBox-Demo.html" download class="save">Save offline ↓</a>
     <button aria-label="Toggle fullscreen" title="Fullscreen (F)" id="screen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5"/></svg></button>
@@ -116,6 +117,23 @@
   </div>
   <div class="snapNote"><span>Recall uses all 90 planted incidents. Snap can filter findings but cannot recover missing ones.</span><a href="#prevent">Try Prevent →</a></div>
 </main>
+<main class="wrap" id="simulationView" hidden><div class="intro"><div><h1>Watch the swarm work.</h1><p>100 simulated agents file reports while Snap checks proposed actions.</p></div><button id="sim-start" class="primary">Start swarm</button></div>
+<div class="simToolbar"><input type="checkbox" id="sim-live" hidden disabled><span id="sim-status" role="status">Ready · Recorded decisions</span><button id="sim-reset">Reset</button></div>
+<div class="simLayout"><section class="panel"><div class="cap"><h2>100 simulated agents</h2><span id="sim-events">0 reports</span></div><div id="sim-agents"></div><p class="simNote">Activity is simulated. Recorded Snap scores drive each decision. Select Revise proposal to compare plans.</p></section>
+<section class="panel"><div class="cap"><h2>Supervisor</h2><span id="sim-ticket"></span></div><div class="simPadded" id="sim-review"><p>Start the swarm to inspect the next proposed action.</p></div></section></div>
+<section class="panel simLog"><div class="cap"><h2>Activity</h2><span id="sim-count">0 decisions</span></div><ol id="sim-feed"></ol></section>
+</main>
+<main class="wrap snapView" id="holdoutView" hidden>
+<div class="intro"><div><div class="eyebrow">Independent synthetic seeds · Fixed 50% Snap cutoff</div><h1>Full context found 178 of 180.</h1><p>Snap retained 163 correct findings and sent 15 to review.</p></div><select id="holdoutSeed" aria-label="Benchmark seed"><option value="all">Both seeds</option><option>2027</option><option>4099</option></select></div>
+<div class="panel padded">
+<div id="holdoutTable"></div>
+<div id="recallTradeoff" aria-live="polite"></div>
+<div class="retention" id="retention"></div>
+<div class="claimLegend"><span>Retained by Snap</span><span>Correct, sent to review</span><span>Missed by Savant</span></div>
+<p id="holdoutTiming"></p>
+</div>
+<div class="panel padded holdoutNotes"><h2>How to read this experiment</h2><p>Each unseen seed contains 1,000 events and 90 planted incidents. Short context and ticket BM25 use 4,096 estimated transcript tokens. Full context receives the archive. Each method ran once per seed with the existing prompts. Snap uses a fixed 50% cutoff.</p><p>The full-context answers contained zero false positives on these seeds. Snap flagged correct findings and reduced recall. These runs measure retention of correct findings. The seeds share the development templates and differ from the 6,000-event demonstration.</p><p>Review counts represent pending decisions. Human review could restore correct findings. Select Verify to explore the original sample and its adjustable cutoff.</p></div>
+</main>
 <dialog id="drawer" aria-labelledby="drawerTitle">
  <div class="cap"><h2 id="drawerTitle">Explore incidents</h2><button id="close" aria-label="Close">×</button></div>
  <div id="about" hidden></div>
@@ -139,5 +157,5 @@
 <script src="/demo.js"></script>
 <script src="/snap-data.js"></script>
 <script src="/snap-ui.js"></script>
-</body>
+<script src="/holdout-data.js"></script><script src="/holdout-ui.js"></script><script src="/simulation.js"></script></body>
 </html>

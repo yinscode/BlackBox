@@ -1,73 +1,73 @@
-.toolbar {
+.simToolbar {
   display: flex;
   align-items: center;
   gap: 20px;
   margin-bottom: 20px;
   flex-wrap: wrap;
-  color: #b8c2c5;
+  color: #sim-b8c2c5;
 }
-#status {
+#sim-status {
   flex: 1;
 }
-.layout {
+.simLayout {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
 }
-#agents {
+#sim-agents {
   display: grid;
   grid-template-columns: repeat(10, 1fr);
   gap: 7px;
   padding: 22px;
 }
-#agents span {
+#sim-agents span {
   padding: 7px 2px;
   text-align: center;
   font: 12px monospace;
   background: #273133;
   border-radius: 5px;
-  color: #a6b3b8;
+  color: #sim-a6b3b8;
 }
-#agents .active {
-  background: #c3f475;
+#sim-agents .active {
+  background: #sim-c3f475;
   color: #172000;
 }
-.note {
+.simNote {
   padding: 0 22px 18px;
   font-size: 13px;
 }
-.padded {
+.simPadded {
   padding: 22px;
 }
-#review h3 {
+#sim-review h3 {
   margin: 14px 0 8px;
 }
-#review p {
+#sim-review p {
   margin: 10px 0;
 }
-#review button {
+#sim-review button {
   margin: 12px 9px 0 0;
 }
-.scoreValue {
+.simScore {
   font-size: 35px;
-  color: #ffb487;
+  color: #sim-ffb487;
   font-weight: 700;
   margin: 15px 0;
 }
-.log {
+.simLog {
   margin: 20px 0;
 }
-#feed {
+#sim-feed {
   max-height: 200px;
   overflow: auto;
   padding: 8px 25px 8px 46px;
-  color: #aebbc1;
+  color: #sim-aebbc1;
 }
-#feed li {
+#sim-feed li {
   padding: 7px;
 }
 @media (max-width: 760px) {
-  .layout {
+  .simLayout {
     grid-template-columns: 1fr;
   }
   .mast {
@@ -76,7 +76,7 @@
     height: auto;
     padding: 15px 0;
   }
-  #agents {
+  #sim-agents {
     gap: 4px;
     padding: 14px;
   }

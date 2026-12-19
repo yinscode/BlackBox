@@ -618,3 +618,15 @@
     font-size: 9px;
   }
 }
+#holdoutTable .metricRow{grid-template-columns:1.7fr .7fr .7fr 1fr 1fr}
+#recallTradeoff{margin:24px 0 16px}#recallTradeoff h2{color:var(--peach);font-size:24px;margin-bottom:5px}
+.retention{display:flex;gap:3px;height:38px;overflow:hidden;border-radius:7px;font:13px var(--mono)}
+.retention span{display:grid;place-items:center;color:#172019;min-width:12px}
+.retained{background:#afd87a}.flagged{background:#ffb487}.missing{background:#829398}
+.holdoutNotes{margin:18px 0}.holdoutNotes p{margin-top:12px}
+#holdoutTiming{font:12px var(--mono);margin-top:18px}
+@media(min-width:931px){.modes a{padding:6px 9px}.mast{gap:10px}.stamp{padding-left:10px}}
+@media(max-width:550px){.modes a{padding:6px 4px;font-size:11px}#holdoutTable .metricRow{font-size:10px}}
+
+#holdoutView .claimLegend span:nth-child(2){--dot:#ffb487}
+#holdoutView .claimLegend span:last-child{--dot:#829398}

@@ -75,15 +75,31 @@ def build(refresh=False):
         record.write_text("const RECORD = " + data + ";\n")
     cache = json.dumps(snap.demo_data(), separators=(",", ":")).replace("<", "\\u003c")
     (WEB / "snap-data.js").write_text("const SNAP = " + cache + ";\n")
+    holdout = (WEB.parent / "results" / "holdout" / "summary.json").read_text()
+    (WEB / "holdout-data.js").write_text("const HOLDOUT = " + holdout.strip() + ";\n")
     html = (
         (WEB / "demo.html")
         .read_text()
         .replace('<link rel="icon" href="/icon.svg">', "")
     )
-    css = (WEB / "demo.css").read_text() + "\n" + (WEB / "snap.css").read_text()
+    css = (
+        (WEB / "demo.css").read_text()
+        + "\n"
+        + (WEB / "snap.css").read_text()
+        + "\n"
+        + (WEB / "simulation.css").read_text()
+    )
     scripts = "\n".join(
         (WEB / name).read_text()
-        for name in ("recording.js", "demo.js", "snap-data.js", "snap-ui.js")
+        for name in (
+            "recording.js",
+            "demo.js",
+            "snap-data.js",
+            "snap-ui.js",
+            "holdout-data.js",
+            "holdout-ui.js",
+            "simulation.js",
+        )
     )
     if "</script" in scripts.lower() or "</style" in css.lower():
         raise ValueError("Unsafe embedded content")
@@ -94,14 +110,18 @@ def build(refresh=False):
         '<script src="/demo.js"></script>', f"<script>{scripts}</script>"
     )
     for tag in (
+        '<link rel="stylesheet" href="/simulation.css">',
+        '<script src="/holdout-data.js"></script>',
+        '<script src="/holdout-ui.js"></script>',
+        '<script src="/simulation.js"></script>',
         '<link rel="stylesheet" href="/snap.css">',
         '<script src="/snap-data.js"></script>',
         '<script src="/snap-ui.js"></script>',
         '<a id="openLive" href="/snap#prevent">Live mode ↗</a>',
     ):
         html = html.replace(tag, "")
-    html = html.replace('<a href="/simulation">Swarm ↗</a>',"")
-    html = html.replace('href="/"' , 'href="#start"').replace(
+    html = html.replace('<a href="/simulation">Swarm ↗</a>', "")
+    html = html.replace('href="/"', 'href="#start"').replace(
         'href="/BlackBox-Demo.html" download', "hidden"
     )
     html = html.replace(

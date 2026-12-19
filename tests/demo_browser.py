@@ -154,6 +154,30 @@ with (
             p.keyboard.press("ArrowRight")
     p.click("#explore")
     assert "1 / 90" in p.locator("#number").inner_text()
+    p.click("#close")
+    open_tab("holdout")
+    assert "178" in p.locator("#holdoutTable").inner_text()
+    assert "15 correct" in p.locator("#recallTradeoff").inner_text()
+    p.select_option("#holdoutSeed", "4099")
+    assert "11 correct" in p.locator("#recallTradeoff").inner_text()
+    assert "86.7%" in p.locator("#recallTradeoff").inner_text()
+    open_tab("simulation")
+    assert p.locator("#sim-agents span").count() == 100
+    p.click("#sim-start")
+    p.locator("#sim-revise").wait_for(timeout=5000)
+    assert "Paused" in p.locator("#sim-review").inner_text()
+    p.click("#sim-revise")
+    assert "Allowed" in p.locator("#sim-review").inner_text()
+    p.click("#nav-holdout")
+    p.wait_for_timeout(350)
+    reports = p.locator("#sim-events").inner_text()
+    p.wait_for_timeout(400)
+    assert p.locator("#sim-events").inner_text() == reports
+    for width in [320, 390, 768, 1280]:
+        p.set_viewport_size({"width": width, "height": 900})
+        for tab in ["holdout", "simulation"]:
+            open_tab(tab)
+            assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
     assert all(u.startswith("file:") for u in requests)
     assert not errors, errors
     browser.close()
